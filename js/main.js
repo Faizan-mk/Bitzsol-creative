@@ -173,6 +173,17 @@
     toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
   });
 
+  // Path cards: open contact page with topic preselected
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-contact-topic]');
+    if (!a) return;
+    var topic = a.getAttribute('data-contact-topic');
+    var sel = document.getElementById('c-topic');
+    if (sel && topic) {
+      Array.prototype.forEach.call(sel.options, function (o) { o.selected = (o.text === topic); });
+    }
+  });
+
   // Clicking a link to the page you're already on scrolls back to the top
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
