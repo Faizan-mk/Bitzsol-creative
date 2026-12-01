@@ -224,14 +224,18 @@
     var hdr = document.querySelector('.hdr');
     if (hdr) { hdr.classList.remove('is-open'); }
     if (target) {
-      setTimeout(function () {
-        if (window.__lenis) { try { window.__lenis.scrollTo(target, { offset: -96 }); return; } catch (e) {} }
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 30);
+      var scrollTarget = function () {
+        if (window.__lenis) { try { window.__lenis.scrollTo(target, { offset: -96, immediate: false }); return; } catch (e) {} }
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 96;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(scrollTarget); });
+      setTimeout(scrollTarget, 120);
     } else {
       scrollTopNow();
       requestAnimationFrame(scrollTopNow);
       setTimeout(scrollTopNow, 60);
+      setTimeout(scrollTopNow, 180);
     }
   }
   window.addEventListener('hashchange', show);
@@ -381,5 +385,15 @@
   }
 
   window.addEventListener('load', function () { run(); });
-  window.addEventListener('hashchange', function () { setTimeout(function () { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); run(); }, 50); });
+  window.addEventListener('hashchange', function () {
+    setTimeout(function () {
+      var h = decodeURIComponent(location.hash.slice(1)) || 'home';
+      var isRoute = !!document.querySelector('[data-route="' + h + '"]');
+      if (!h || isRoute) {
+        if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+        window.scrollTo(0, 0);
+      }
+      run();
+    }, 50);
+  });
 })();
