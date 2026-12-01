@@ -35,14 +35,14 @@
     try { len = ring.getTotalLength(); } catch (e) {}
     gsap.set(ring, { strokeDasharray: len, strokeDashoffset: len });
     gsap.set('.splash__logo', { y: 18, opacity: 0 });
-    gsap.set('.splash__bar i', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('.splash__bar i', { width: '0%' });
     gsap.set('.splash__bulb', { opacity: 0, scale: 0.85 });
 
     var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
     tl.to('.splash__bulb', { opacity: 1, scale: 1, duration: 0.5 }, 0)
       .to(ring, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 0.05)
       .to('.splash__logo', { y: 0, opacity: 1, duration: 0.55 }, 0.85)
-      .to('.splash__bar i', { scaleX: 1, duration: 1.2, ease: 'power1.inOut' }, 0.2);
+      .to('.splash__bar i', { width: '100%', duration: 1.2, ease: 'power1.inOut' }, 0.2);
   }
 
   intro();
