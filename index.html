@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitzsol | Websites, AI and Automation for Brands</title>
+<meta name="description" content="Build brands that scale. Systems that work. Websites, branding, AI automation and growth systems in one connected platform.">
+<link rel="icon" type="image/png" href="assets/images/bitzsol-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap">
+<!-- Tailwind CSS (Play CDN). Brand tokens below; preflight + container are off so the existing design is untouched.
+     Use classes like bg-brand-purple, text-brand-neon, font-sans, dark:… on any new markup. -->
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  darkMode: ['selector', '[data-theme="dark"]'],
+  corePlugins: { preflight: false, container: false },
+  theme: {
+    extend: {
+      colors: {
+        brand: { black: '#000000', charcoal: '#414042', offwhite: '#F1F2F2', neon: '#D5FF27', purple: '#7F3AED', 'purple-light': '#A276FF' }
+      },
+      fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
+    }
+  }
+};
+</script>
+<script>try{var t=localStorage.getItem('bitzsol-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/* Layout = trucreatives.com homepage. Brand = Bitzsol (black, purple #7F3AED, neon #D5FF27, Plus Jakarta Sans). */
+:root{
+  --bg:#050507; --bg2:#0b0a10; --fg:#F1F2F2; --muted:#9d9aa8; --line:rgba(255,255,255,.09);
+  --purple:#7F3AED; --purple-l:#A276FF; --neon:#D5FF27; --char:#414042;
+  --card:linear-gradient(165deg,rgba(40,28,64,.55),rgba(14,12,20,.7));
+  --grad:linear-gradient(100deg,var(--purple-l),var(--neon));
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+p{margin:0}
+ul{list-style:none;margin:0;padding:0}
+.container{max-width:1240px;margin:0 auto;padding-inline:24px}
+.section{padding-block:104px;position:relative}
+.tg{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--purple-l)}
+.eyebrow--neon{color:var(--neon)}
+.head{max-width:720px}
+.head--c{margin-inline:auto;text-align:center}
+.head h2{margin-top:14px;font-size:clamp(30px,4.2vw,44px);line-height:1.12}
+.head>p{margin-top:18px;color:var(--muted);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 30px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid transparent;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 10px 30px rgba(127,58,237,.4)}
+.btn-primary:hover{box-shadow:0 14px 40px rgba(127,58,237,.55)}
+.btn-neon{background:var(--neon);color:#000;box-shadow:0 10px 30px rgba(213,255,39,.22)}
+.btn-ghost{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--fg)}
+.btn-ghost:hover{border-color:rgba(162,118,255,.5);background:rgba(255,255,255,.08)}
+.glass{border:1px solid var(--line);background:var(--card);border-radius:var(--r)}
+.band-soft::before,.band-deep::before,.band-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.band-soft::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(127,58,237,.14),transparent 70%)}
+.band-deep::before{background:radial-gradient(ellipse 70% 55% at 0% 10%,rgba(127,58,237,.16),transparent 62%)}
+.band-grid::before{background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px}
+.bar4{height:3px;display:flex}.bar4 i:first-child{flex:1;background:var(--neon)}.bar4 i:last-child{flex:2;background:var(--purple)}
+
+/* ===== header ===== */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(5,5,7,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.hdr__in{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.hdr__logo img{height:30px;width:auto;filter:invert(1)}
+.hdr__nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.hdr__nav a{padding:10px 14px;border-radius:10px;font-size:15px;font-weight:500;color:rgba(255,255,255,.82)}
+.hdr__nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.hdr__right{display:flex;align-items:center;gap:14px}
+.hdr__login{font-size:14px;color:var(--muted)}
+.hdr .btn{height:42px;padding:0 20px;font-size:14px}
+.hdr__toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px}
+
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;padding:96px 0 40px}
+.hero__glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(40% 50% at 75% 40%,rgba(127,58,237,.32),transparent 70%),radial-gradient(30% 40% at 95% 85%,rgba(213,255,39,.08),transparent 70%),radial-gradient(35% 45% at 8% 20%,rgba(127,58,237,.18),transparent 70%)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:7px 16px;border:1px solid rgba(162,118,255,.35);background:rgba(127,58,237,.12);color:var(--neon);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.2em}
+.hero h1{margin:22px 0 18px;font-size:clamp(42px,5.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.hero__sub{font-size:18px;color:var(--fg);font-weight:500}
+.hero__fine{margin-top:12px;color:var(--muted);font-size:16px;max-width:520px}
+.guar{display:inline-flex;margin-top:22px;padding:8px 16px;border-radius:999px;border:1px solid rgba(213,255,39,.35);background:rgba(213,255,39,.08);color:var(--neon);font-size:13px;font-weight:600}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:26px}
+.hero__cta .btn{min-width:180px}
+.hero__q{flex-basis:100%;font-size:14px;color:var(--muted);text-decoration:underline;margin-top:4px}
+/* stage */
+.stage{position:relative;min-height:520px}
+.canvas{position:absolute;left:0;top:0;width:58%;border-radius:22px;padding:18px;border:1px solid rgba(255,255,255,.12);background:rgba(16,12,24,.85);box-shadow:0 30px 60px -25px rgba(0,0,0,.9);z-index:1}
+.canvas__grid{position:absolute;inset:0;border-radius:22px;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.canvas__head{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.canvas__head b{color:var(--fg)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--neon)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.canvas__cards{position:relative;display:grid;gap:10px;margin-top:14px}
+.ccard{border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ccard__t{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--purple-l)}
+.ccard__t span{font-family:var(--font);font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--neon);color:#000}
+.ccard p{font-size:13px;margin-top:6px}
+.ccard p.m{color:var(--muted)}
+.canvas__foot{position:relative;display:block;margin-top:12px;font-size:13px;color:var(--neon)}
+.mon{position:absolute;right:0;top:70px;width:72%;z-index:2}
+.bezel{padding:10px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%,rgba(127,58,237,.14));border:1px solid rgba(255,255,255,.14);box-shadow:0 36px 70px -30px rgba(0,0,0,.85),0 0 60px -20px rgba(127,58,237,.6)}
+.screen{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#140d24,#09070f);border:1px solid rgba(255,255,255,.08)}
+.screen__top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}
+.dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}
+.screen__top b{flex:1;font-weight:600}
+.screen__body{padding:16px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.k{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.v{font-size:22px;font-weight:800;line-height:1.2}
+.d{font-size:11px;color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}
+.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,rgba(127,58,237,.55),rgba(213,255,39,.5));transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.7,.3,1) both}
+.chart i:nth-child(2){animation-delay:.05s}.chart i:nth-child(3){animation-delay:.1s}.chart i:nth-child(4){animation-delay:.15s}.chart i:nth-child(5){animation-delay:.2s}.chart i:nth-child(6){animation-delay:.25s}.chart i:nth-child(7){animation-delay:.3s}
+@keyframes grow{from{transform:scaleY(.1)}}
+.cap{margin-top:8px;font-size:11px;color:var(--muted)}
+.stand{display:flex;flex-direction:column;align-items:center}
+.stand i:first-child{width:60px;height:26px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04))}
+.stand i:last-child{width:150px;height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
+.dock{position:absolute;right:-10px;bottom:-30px;z-index:3;display:flex;align-items:flex-end;gap:14px}
+.chip{padding:14px 16px;border-radius:16px;background:rgba(16,12,24,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -20px rgba(0,0,0,.9)}
+.phone{width:170px;padding:7px;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(127,58,237,.2));border:1px solid rgba(255,255,255,.18);box-shadow:0 36px 60px -25px rgba(0,0,0,.9),0 0 44px -18px rgba(127,58,237,.7);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pscreen{border-radius:24px;background:linear-gradient(180deg,#140d24,#09070f);padding:26px 10px 12px;display:grid;gap:8px;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:54px;height:10px;border-radius:10px;background:#000}
+.cell{border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.05)}
+.cell .v{font-size:18px}
+.cell.hl{background:rgba(213,255,39,.12);border:1px solid rgba(213,255,39,.3)}
+.cell.hl p:last-child{font-size:11px;color:var(--fg)}
+.pillbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:56px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);overflow-x:auto}
+.pills{display:flex;gap:4px}
+.pills button,.activity{border:0;background:none;color:var(--muted);font:600 13px var(--font);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.pills button.on{background:rgba(127,58,237,.35);color:#fff;box-shadow:0 0 24px rgba(127,58,237,.35),inset 0 0 0 1px rgba(162,118,255,.5)}
+.activity{color:var(--neon)}
+
+/* ===== proof band ===== */
+.proof{max-width:1240px;margin:28px auto 0;padding-inline:24px}
+.proof__stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px rgba(162,118,255,.16)}
+.proof__stats>div{padding:20px 22px;display:flex;align-items:baseline;justify-content:center;gap:12px}
+.proof__stats>div+div{box-shadow:inset 1px 0 0 rgba(162,118,255,.12)}
+.proof b{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(120deg,#fff,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.proof span{color:var(--muted);font-size:14px;font-weight:500}
+.marquee{margin-top:14px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee__track{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite}
+.marquee__track span{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.marquee__track span::before{content:"✦  ";color:var(--neon)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.partners{text-align:center;padding:44px 0 8px}
+.partners p{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.certs{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+.cert{width:130px;height:56px;border-radius:12px;border:1px dashed rgba(255,255,255,.16);display:grid;place-items:center;font-size:12px;color:#77737f}
+
+/* ===== services ===== */
+.how{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.how h3{margin-top:12px;font-size:30px}
+.how__p{margin-top:14px;color:var(--muted)}
+.pillars{margin-top:24px;display:grid;gap:14px}
+.pillars li{display:flex;gap:12px;font-size:15.5px;color:rgba(241,242,242,.9)}
+.pillars li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:#000;font-size:12px;font-weight:800}
+.flow{position:relative;overflow:hidden;border-radius:24px;padding:32px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,rgba(32,22,52,.9),rgba(12,10,18,.95));box-shadow:0 0 60px rgba(127,58,237,.22)}
+.flow__grid{position:absolute;inset:0;opacity:.4;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.flow>*{position:relative}
+.flow__t{margin-top:8px;font-size:19px;font-weight:600}
+.nodes{margin-top:28px;display:flex;align-items:center;justify-content:space-between}
+.node{display:flex;flex-direction:column;align-items:center;min-width:72px;border-radius:12px;padding:10px 12px;border:1px solid rgba(162,118,255,.3);background:rgba(255,255,255,.04);font-size:12px;color:var(--muted);transition:transform .2s}
+.node:hover{transform:translateY(-4px)}
+.node b{font-size:13px;color:var(--fg)}
+.link{flex:1;height:1px;min-width:10px;background:linear-gradient(90deg,var(--purple-l),var(--neon))}
+.fpanel{margin-top:26px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3);padding:16px}
+.fpanel__h{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.synced{border-radius:999px;padding:2px 10px;background:rgba(213,255,39,.15);color:var(--neon);font-size:11px;text-transform:none;letter-spacing:0;font-weight:600}
+.fbars{margin-top:12px;display:flex;align-items:flex-end;gap:8px;height:96px}
+.fbars i{flex:1;border-radius:8px;background:linear-gradient(to top,rgba(127,58,237,.6),rgba(213,255,39,.25))}
+.svc{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc__card{padding:30px 26px 28px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.svc__card:hover{transform:translateY(-8px);border-color:rgba(162,118,255,.55);box-shadow:0 22px 60px rgba(127,58,237,.28)}
+.svc__num{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.svc__card h3{margin-top:6px;font-size:19px;font-weight:600;line-height:1.3;transition:color .2s}
+.svc__card:hover h3{color:var(--purple-l)}
+.svc__card ul{margin-top:14px;display:grid;gap:8px}
+.svc__card li{position:relative;padding-left:22px;font-size:15px;color:rgba(241,242,242,.82)}
+.svc__card li::before{content:"✓";position:absolute;left:0;color:var(--neon);font-weight:800;font-size:13px}
+
+/* ===== process ===== */
+.tl{position:relative;margin-top:60px;display:flex;gap:20px}
+.tl__line{position:absolute;top:31px;left:8%;right:8%;height:2px;opacity:.6;background:linear-gradient(90deg,var(--neon),var(--purple),var(--neon),var(--purple),var(--neon),var(--purple))}
+.tl__n{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.tl__dot{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--n);background:#0e0b16;box-shadow:0 0 26px color-mix(in srgb,var(--n) 40%,transparent);color:var(--n);transition:transform .3s}
+.tl__n:hover .tl__dot{transform:translateY(-3px)}
+.tl__dot svg{width:22px;height:22px}
+.tl__num{margin-top:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--n)}
+.tl__n h3{margin-top:8px;font-size:16.5px;font-weight:600;line-height:1.3}
+.tl__n p{margin-top:8px;font-size:14px;color:var(--muted)}
+.tl__b{margin-top:14px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--n);background:color-mix(in srgb,var(--n) 10%,transparent);border:1px solid color-mix(in srgb,var(--n) 40%,transparent)}
+
+/* ===== systems ===== */
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.sys__list{margin-top:40px;display:grid;gap:16px}
+.sys__list li{position:relative;display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(28,20,44,.45);font-size:15.5px;transition:transform .25s,border-color .25s}
+.sys__list li:hover{transform:translateX(4px);border-color:rgba(162,118,255,.5)}
+.sys__list li i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.panel{position:relative;overflow:hidden;padding:32px}
+.blob{position:absolute;border-radius:50%;pointer-events:none;opacity:.55;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+.blob1{right:-80px;top:-80px;width:260px;height:260px;background:var(--purple)}
+.blob2{left:-60px;bottom:-60px;width:200px;height:200px;background:rgba(213,255,39,.45)}
+.panel__in{position:relative;display:grid;gap:14px}
+.panel__h{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700}
+.prow{display:flex;align-items:center;border-radius:12px;padding:14px 16px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.prow span:first-child{flex:1;font-size:14px;color:var(--muted)}
+.prow b{font-size:20px;font-weight:800}
+.prow em{margin-left:10px;font-style:normal;font-size:12px;font-weight:600;color:var(--neon)}
+
+/* ===== case studies & work ===== */
+.cs{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cs__card{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:transform .3s,border-color .3s,box-shadow .3s}
+.cs__card:hover{transform:translateY(-8px);border-color:rgba(162,118,255,.55);box-shadow:0 26px 64px rgba(127,58,237,.3)}
+.cover{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(127,58,237,.55),transparent 60%),linear-gradient(160deg,#1b1229,#0b0a10);color:rgba(255,255,255,.4);font-size:13px;border-bottom:1px solid var(--line)}
+.cover svg{width:64px;height:64px;opacity:.6}
+.cs__body{flex:1;display:flex;flex-direction:column;padding:18px 20px 22px}
+.tag{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--neon);padding:4px 10px;border-radius:999px;border:1px solid rgba(213,255,39,.35);background:rgba(213,255,39,.08)}
+.cs__body h3{margin-top:12px;font-size:20px}
+.cs__body p{margin-top:8px;font-size:14px;color:var(--muted);flex:1}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.metric .k{font-size:10px}
+.metric b{display:block;font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs__link{margin-top:16px;font-size:14px;font-weight:600;color:var(--purple-l)}
+.center{text-align:center;margin-top:40px}
+.work{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:32px 22px 24px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(38,26,60,.5),rgba(14,12,20,.65))}
+.avatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#2b1650);border:2px solid rgba(213,255,39,.5);font-size:12px;color:rgba(255,255,255,.7)}
+.wcard h3{margin-top:6px;font-size:18px}
+.role{display:block;margin-top:4px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.wcard p{font-size:14px;color:var(--muted)}
+.wcard .metric{width:100%;text-align:center}
+.wcard .metric s{color:var(--muted);font-size:18px;font-weight:700}
+
+/* ===== trustbar ===== */
+.trust{border-block:1px solid var(--line);background:linear-gradient(90deg,rgba(127,58,237,.06),rgba(213,255,39,.05),rgba(127,58,237,.06));padding-block:44px}
+.trust__row{display:flex;justify-content:center;flex-wrap:wrap;gap:80px;text-align:center}
+.trust b{display:block;font-size:clamp(30px,4vw,38px);font-weight:800}
+.trust span{display:block;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+/* ===== testimonials ===== */
+.rating{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+.stars{color:var(--neon);letter-spacing:3px}
+.rating .stars{font-size:18px}
+.tfeat{margin:56px auto 0;max-width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tcard{display:flex;flex-direction:column;padding:32px 34px;border-radius:18px;border:1px solid var(--line);background:rgba(20,16,30,.65)}
+.tcard blockquote{margin:14px 0 0;flex:1;font-size:16px;line-height:1.7;color:var(--fg)}
+.by{margin-top:20px;display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--purple),#2b1650);border:1px solid rgba(255,255,255,.15)}
+.by b{display:block;font-size:15px}
+.by small{font-size:12.5px;color:var(--muted)}
+.tmarq{margin-top:28px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tmarq__track{display:flex;gap:20px;width:max-content;animation:mq 50s linear infinite}
+.tmarq:hover .tmarq__track{animation-play-state:paused}
+.tmarq .tcard{width:340px;padding:24px}
+.tmarq .tcard blockquote{font-size:14px}
+
+/* ===== founder ===== */
+.founder{max-width:960px;margin-inline:auto;display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:flex-start;padding:32px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:0 18px 60px rgba(127,58,237,.18)}
+.founder__photo{width:180px;height:180px;border-radius:50%;overflow:hidden;border:3px solid var(--neon);box-shadow:0 0 0 6px rgba(127,58,237,.35),0 20px 60px rgba(0,0,0,.5)}
+.founder__photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.founder h2{margin-top:10px;font-size:clamp(30px,4vw,40px)}
+.founder__lead{margin-top:14px;font-size:17px;font-weight:700;line-height:1.6}
+.founder__body p.b{margin-top:12px;font-size:15.5px;line-height:1.7;color:var(--muted)}
+.feature{display:inline-flex;margin-top:18px;font-size:14px;font-weight:600;color:var(--neon)}
+
+/* ===== pricing ===== */
+.pricing .head{margin-inline:auto;text-align:center}
+.ppill{display:inline-block;padding:7px 16px;border-radius:999px;border:1px solid rgba(162,118,255,.35);background:rgba(127,58,237,.12);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--purple-l)}
+.billing{display:flex;justify-content:center;margin-top:32px}
+.billing__in{display:inline-flex;gap:4px;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.4)}
+.billing button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;border-radius:999px;padding:10px 20px;font:600 14px var(--font);background:transparent;color:var(--muted)}
+.billing button.on{background:var(--purple);color:#fff;box-shadow:0 0 24px rgba(127,58,237,.4)}
+.save{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--neon);color:#000}
+.plans{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(36,26,58,.35),rgba(12,10,18,.6));padding:30px;transition:transform .3s,border-color .3s}
+.plan:hover{transform:translateY(-6px)}
+.plan--pop{border-color:rgba(162,118,255,.7);background:linear-gradient(180deg,rgba(60,36,104,.5),rgba(14,11,22,.7));box-shadow:0 0 70px rgba(127,58,237,.3);transform:scale(1.03)}
+.plan--pop:hover{transform:scale(1.03) translateY(-6px)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:999px;padding:5px 14px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;background:var(--neon);color:#000;box-shadow:0 0 24px rgba(213,255,39,.4)}
+.plan h3{font-size:22px}
+.blurb{margin-top:8px;font-size:14px;color:var(--muted)}
+.price{margin-top:22px;display:flex;align-items:baseline;gap:6px}
+.price b{font-size:44px;font-weight:800;line-height:1}
+.price span{color:var(--muted)}
+.note{margin-top:6px;font-size:13px;color:var(--muted)}
+.setup{margin-top:4px;font-size:13px;font-weight:600;color:var(--purple-l)}
+.plan .btn{margin-top:22px;width:100%}
+.fhead{margin-top:26px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.feats{margin-top:12px;display:grid;gap:10px}
+.feats p{position:relative;padding-left:24px;font-size:14.5px;color:rgba(241,242,242,.88)}
+.feats p::before{content:"✓";position:absolute;left:0;color:var(--neon);font-weight:800}
+.software{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;border-radius:18px;border:1px dashed rgba(213,255,39,.35);background:rgba(255,255,255,.02)}
+.software h4{font-size:18px}
+.software p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.partner{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px;border-radius:24px;border:1px solid rgba(162,118,255,.45);background:linear-gradient(135deg,rgba(60,36,104,.5),rgba(14,11,22,.65));box-shadow:0 0 60px rgba(127,58,237,.18)}
+.partner__b{flex:1 1 480px;min-width:0}
+.ptag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--neon);padding:4px 12px;border-radius:999px;border:1px solid rgba(213,255,39,.35)}
+.partner h3{margin-top:12px;font-size:28px}
+.partner p{margin-top:10px;font-size:15px;color:var(--muted);max-width:640px}
+
+/* ===== final cta ===== */
+.fcta{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(162,118,255,.35);padding:80px 40px;text-align:center;background:linear-gradient(to bottom right,rgba(127,58,237,.22),var(--bg) 55%,rgba(213,255,39,.08))}
+.fcta .blob{animation:drift 9s ease-in-out infinite}
+.fcta .b1{left:-140px;top:0;width:320px;height:320px;background:var(--purple)}
+.fcta .b2{right:-80px;bottom:0;width:280px;height:280px;background:rgba(213,255,39,.5);animation-duration:11s}
+@keyframes drift{50%{transform:translate(30px,-20px)}}
+.fcta h2{position:relative;font-size:clamp(28px,4vw,42px)}
+.fcta p{position:relative;margin:16px auto 0;max-width:520px;color:var(--muted);font-size:17px}
+.fcta .btn{position:relative;margin-top:36px;min-width:220px;height:56px}
+
+/* ===== footer ===== */
+.ftr{border-top:1px solid var(--line);padding:64px 0 30px;margin-top:40px}
+.ftr__grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.ftr__logo img{height:30px;filter:invert(1)}
+.ftr__tag{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:340px}
+.ftr .btn{margin-top:20px;height:44px;padding:0 22px}
+.ftr h4{font-size:15px;margin-bottom:16px}
+.ftr li{margin-bottom:10px;font-size:14.5px;color:var(--muted)}
+.ftr li a:hover{color:var(--neon)}
+.ftr__bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.ftr__bot div{display:flex;gap:20px}
+
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== responsive ===== */
+@media (max-width:1080px){
+  .hero__grid,.how,.sys{grid-template-columns:1fr;gap:48px}
+  .stage{min-height:0;display:grid;gap:16px}
+  .canvas,.mon,.dock{position:relative;inset:auto;width:100%}
+  .dock{justify-content:center;margin-top:8px}
+  .svc,.cs,.work{grid-template-columns:repeat(2,1fr)}
+  .tl{flex-direction:column;gap:36px}.tl__line{display:none}
+  .hdr__nav,.hdr__login{display:none}.hdr__toggle{display:block}
+}
+@media (max-width:640px){
+  .section{padding-block:72px}
+  .svc,.cs,.work,.plans,.tfeat,.ftr__grid{grid-template-columns:1fr}
+  .proof__stats{grid-template-columns:1fr 1fr}
+  .proof__stats>div{flex-direction:column;align-items:center;gap:2px}
+  .founder{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .plan--pop{transform:none}
+  .dock{flex-direction:column;align-items:center}
+  .hdr .btn{height:38px;padding:0 14px;font-size:13px}
+  .trust__row{gap:32px}
+  .tcard{padding:24px}
+  .fcta{padding:56px 22px}
+}
+.theme-btn{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--fg);cursor:pointer;transition:background .2s,transform .2s}
+.theme-btn:hover{transform:rotate(15deg);background:rgba(127,58,237,.2)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .sun{display:none}
+html[data-theme="light"] .theme-btn{background:#fff;border-color:rgba(0,0,0,.12)}
+html[data-theme="light"] .theme-btn .sun{display:block}
+html[data-theme="light"] .theme-btn .moon{display:none}
+body{transition:background-color .3s,color .3s}
+/* ===== Light theme ===== */
+html[data-theme="light"]{--bg:#F1F2F2;--fg:#0b0b0d;--muted:#55535c;--line:rgba(0,0,0,.09);--card:#fff;--purple-l:#6d28d9;--grad:linear-gradient(100deg,#7F3AED,#4c1d95)}
+html[data-theme="light"] body{background:var(--bg);color:var(--fg)}
+html[data-theme="light"] .canvas,html[data-theme="light"] .screen,html[data-theme="light"] .chip,html[data-theme="light"] .pscreen,html[data-theme="light"] .flow,html[data-theme="light"] .panel,html[data-theme="light"] .plan--pop,html[data-theme="light"] .partner,html[data-theme="light"] .ftr{--fg:#F1F2F2;--muted:#9d9aa8;--line:rgba(255,255,255,.09);--purple-l:#A276FF;--grad:linear-gradient(100deg,#A276FF,#D5FF27);color:var(--fg)}
+html[data-theme="light"] .hdr{background:rgba(241,242,242,.88);border-bottom-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .hdr__logo img{filter:none}
+html[data-theme="light"] .hdr__nav a{color:#222}
+html[data-theme="light"] .hdr__nav a:hover{background:rgba(0,0,0,.05);color:#000}
+html[data-theme="light"] .hdr__toggle{color:#000}
+html[data-theme="light"] .btn-ghost{border-color:rgba(0,0,0,.15);background:#fff;color:var(--fg)}
+html[data-theme="light"] .btn-ghost:hover{border-color:var(--purple);background:#fff}
+html[data-theme="light"] .pill{color:var(--purple);background:rgba(127,58,237,.08);border-color:rgba(127,58,237,.3)}
+html[data-theme="light"] .guar{color:#000;background:var(--neon);border-color:var(--neon)}
+html[data-theme="light"] .hero__glow{background:radial-gradient(40% 50% at 75% 40%,rgba(127,58,237,.18),transparent 70%),radial-gradient(30% 40% at 95% 85%,rgba(213,255,39,.35),transparent 70%)}
+html[data-theme="light"] .pillbar{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .pills button.on{background:var(--purple);color:#fff;box-shadow:0 8px 20px rgba(127,58,237,.3)}
+html[data-theme="light"] .activity{color:var(--purple)}
+html[data-theme="light"] .proof__stats{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),inset 0 0 0 1px rgba(0,0,0,.07)}
+html[data-theme="light"] .proof__stats>div+div{box-shadow:inset 1px 0 0 rgba(0,0,0,.07)}
+html[data-theme="light"] .proof b{background:linear-gradient(120deg,#111,#7F3AED)}
+html[data-theme="light"] .marquee__track span::before{color:var(--purple)}
+html[data-theme="light"] .cert{border-color:rgba(0,0,0,.15);color:#888;background:#fff}
+html[data-theme="light"] .band-grid::before{background:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:54px 54px}
+html[data-theme="light"] .band-soft::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(127,58,237,.08),transparent 70%)}
+html[data-theme="light"] .band-deep::before{background:none}
+html[data-theme="light"] .eyebrow{color:var(--purple)}
+html[data-theme="light"] .eyebrow--neon{color:var(--purple)}
+html[data-theme="light"] .flow .eyebrow--neon{color:var(--neon)}
+html[data-theme="light"] .pillars li{color:#222}
+html[data-theme="light"] .glass{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html[data-theme="light"] .svc__card:hover{box-shadow:0 22px 50px rgba(127,58,237,.16)}
+html[data-theme="light"] .svc__card li{color:#333}
+html[data-theme="light"] .svc__card li::before{color:var(--purple)}
+html[data-theme="light"] .tl__dot{background:#fff}
+html[data-theme="light"] .tl__n[style*="D5FF27"]{--n:#111}
+html[data-theme="light"] .tl__n[style*="A276FF"]{--n:#7F3AED}
+html[data-theme="light"] .tl__line{opacity:.9}
+html[data-theme="light"] .sys__list li{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .panel.glass{background:linear-gradient(165deg,#1c1230,#0b0a10);border:0}
+html[data-theme="light"] .prow{background:rgba(255,255,255,.05)}
+html[data-theme="light"] .cs__card,html[data-theme="light"] .wcard,html[data-theme="light"] .tcard,html[data-theme="light"] .founder,html[data-theme="light"] .rating,html[data-theme="light"] .billing__in,html[data-theme="light"] .software{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .cs__card:hover{box-shadow:0 26px 60px rgba(127,58,237,.18)}
+html[data-theme="light"] .tag{color:#000;background:var(--neon);border-color:var(--neon)}
+html[data-theme="light"] .stars{color:var(--purple)}
+html[data-theme="light"] .trust{background:#fff;border-color:rgba(0,0,0,.07)}
+html[data-theme="light"] .founder{box-shadow:0 18px 50px rgba(0,0,0,.06)}
+html[data-theme="light"] .founder__photo{box-shadow:0 0 0 6px rgba(127,58,237,.18),0 20px 40px rgba(0,0,0,.15)}
+html[data-theme="light"] .feature{color:var(--purple)}
+html[data-theme="light"] .billing button.on{background:var(--purple)}
+html[data-theme="light"] .plan{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .feats p{color:#222}
+html[data-theme="light"] .feats p::before{color:var(--purple)}
+html[data-theme="light"] .plan--pop{background:linear-gradient(180deg,#1c1230,#0b0a10);border-color:var(--purple);box-shadow:0 30px 70px rgba(127,58,237,.3)}
+html[data-theme="light"] .plan--pop .feats p{color:rgba(241,242,242,.88)}
+html[data-theme="light"] .plan--pop .feats p::before{color:var(--neon)}
+html[data-theme="light"] .software{border-color:rgba(127,58,237,.4)}
+html[data-theme="light"] .partner{background:linear-gradient(135deg,#7F3AED,#2a1250);border:0}
+html[data-theme="light"] .ptag{color:var(--neon);border-color:rgba(213,255,39,.5)}
+html[data-theme="light"] .fcta{background:linear-gradient(135deg,#7F3AED,#2a1250);border:0;--fg:#fff;--muted:#e6dcff;color:#fff}
+html[data-theme="light"] .fcta .tg{background:none;color:var(--neon)}
+html[data-theme="light"] .fcta .btn-primary{background:var(--neon);color:#000;box-shadow:0 10px 30px rgba(213,255,39,.3)}
+html[data-theme="light"] .ftr{background:#000;margin-top:0;border-top:0}
+
+/* =====================================================================
+   SHARED COMPONENTS FOR INNER PAGES
+   ===================================================================== */
+/* nav: dropdown, current page, mobile menu */
+.hdr__nav a.is-current{color:var(--neon)}
+.hdr__dd{position:relative}
+.hdr__dd>button{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;border-radius:10px;background:none;font:500 15px var(--font);color:rgba(255,255,255,.82);cursor:pointer}
+.hdr__dd>button:hover{background:rgba(255,255,255,.06);color:#fff}
+.hdr__menu{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;padding:8px;border-radius:14px;border:1px solid var(--line);background:#0e0b16;box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;flex-direction:column;z-index:60}
+.hdr__menu a{display:block;width:100%}
+.hdr__dd:hover .hdr__menu,.hdr__dd:focus-within .hdr__menu,.hdr__dd.is-open .hdr__menu{display:flex}
+.hdr__dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+@media (max-width:1080px){
+  .hdr__right{margin-left:auto}.hdr__toggle{margin-left:0}
+  .hdr.is-open .hdr__nav{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px 20px;background:var(--bg);border-bottom:1px solid var(--line);max-height:calc(100vh - 70px);overflow-y:auto}
+  .hdr.is-open .hdr__dd>button{width:100%;justify-content:space-between}
+  .hdr.is-open .hdr__menu{position:static;display:flex;box-shadow:none;border:0;background:transparent;padding:0 0 0 12px}
+}
+html[data-theme="light"] .hdr__dd>button{color:#222}
+html[data-theme="light"] .hdr__dd>button:hover{background:rgba(0,0,0,.05)}
+html[data-theme="light"] .hdr__menu{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+html[data-theme="light"] .hdr__nav a.is-current{color:var(--purple)}
+
+/* page hero */
+.phero{position:relative;overflow:hidden;padding:110px 0 80px;text-align:center}
+.phero .hero__glow{background:radial-gradient(55% 60% at 50% 0%,rgba(127,58,237,.3),transparent 70%),radial-gradient(30% 40% at 90% 80%,rgba(213,255,39,.07),transparent 70%)}
+.phero__in{max-width:860px;margin-inline:auto}
+.phero h1{margin:22px 0 0;font-size:clamp(38px,5.6vw,70px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.phero p.lead{margin:22px auto 0;max-width:660px;font-size:18px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin-top:34px}
+.cta-row .btn{min-width:190px}
+.small-note{margin-top:16px;font-size:14px;color:var(--muted)}
+.small-note a{color:var(--neon);text-decoration:underline}
+.ticker{margin-top:44px;border-block:1px solid var(--line);padding:16px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker .marquee__track span{color:var(--fg)}
+.split-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;text-align:left}
+.split-hero .cta-row{justify-content:flex-start}
+.compare-card{padding:28px;display:grid;gap:14px}
+.compare-row{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.compare-row span{color:var(--muted);font-size:14px}
+.compare-row b{font-size:22px}
+.compare-row.bad b{color:#ff7a7a}
+.compare-row.good{border-color:rgba(213,255,39,.4);background:rgba(213,255,39,.06)}
+.compare-row.good b{color:var(--neon)}
+
+/* generic grids and cards */
+.grid{display:grid;gap:22px;margin-top:56px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fcard{padding:30px 26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fcard:hover{transform:translateY(-6px);border-color:rgba(162,118,255,.5);box-shadow:0 20px 50px rgba(127,58,237,.2)}
+.fcard h3{margin-top:18px;font-size:19px;line-height:1.3}
+.fcard p{margin-top:10px;font-size:15px;color:var(--muted)}
+.ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(127,58,237,.16);border:1px solid rgba(162,118,255,.35);color:var(--neon)}
+.ic svg{width:24px;height:24px}
+.num-badge{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;color:var(--neon);letter-spacing:.1em}
+.statcard{padding:28px 22px;text-align:center}
+.statcard b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.1}
+.statcard p{margin-top:10px;font-size:14px;color:var(--muted)}
+.callout{margin-top:44px;text-align:center}
+.callout p{font-size:20px;font-weight:700;margin-bottom:22px}
+
+/* check / cross lists */
+.vlist,.xlist{display:grid;gap:12px}
+.vlist li,.xlist li{position:relative;padding-left:34px;font-size:15.5px;line-height:1.55}
+.vlist li::before,.xlist li::before{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.vlist li::before{content:"✓";background:var(--neon);color:#000}
+.xlist li::before{content:"✕";background:rgba(255,122,122,.15);color:#ff7a7a;border:1px solid rgba(255,122,122,.4)}
+.xlist li{color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:stretch;margin-top:56px}
+.vs__box{padding:32px}
+.vs__box h3,.vs__box h4{font-size:20px;margin-bottom:20px}
+.vs__mid{display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--muted)}
+.vs__box.good{border-color:rgba(213,255,39,.4)}
+.oldlist li{padding:10px 0;border-bottom:1px dashed var(--line);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,122,122,.6)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:22px;margin-top:56px;counter-reset:s}
+.step{padding:30px 26px;position:relative}
+.step .num-badge{display:block}
+.step h3{margin-top:12px;font-size:20px}
+.step p{margin-top:10px;font-size:15px;color:var(--muted)}
+.step small{display:block;margin-top:6px;font-size:13px;color:var(--purple-l);font-weight:600}
+
+/* paths (link cards) */
+.pathcard{display:flex;flex-direction:column;gap:12px;padding:30px 26px}
+.pathcard h3{font-size:21px}
+.pathcard p{color:var(--muted);font-size:15px;flex:1}
+.pathcard .go{font-weight:700;color:var(--neon);font-size:14px}
+
+/* member chips */
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:48px}
+.member{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.member .av{width:46px;height:46px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.member b{display:block;font-size:15px}
+.member small{display:block;font-size:12.5px;color:var(--muted)}
+
+/* founder story band */
+.story{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.story__photo{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 6px rgba(127,58,237,.25)}
+.story__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.story p{margin-top:16px;font-size:16.5px;line-height:1.75;color:var(--muted)}
+.story .sig{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.story .sig b{display:block;font-size:18px}
+.story .sig small{color:var(--muted)}
+.chip-note{display:inline-flex;padding:7px 14px;border-radius:999px;background:rgba(213,255,39,.1);border:1px solid rgba(213,255,39,.35);color:var(--neon);font-size:13px;font-weight:700}
+
+/* quote block */
+.bigquote{max-width:900px;margin:56px auto 0;padding:40px;text-align:center}
+.bigquote blockquote{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.6;font-weight:500}
+.bigquote figcaption{margin-top:20px;color:var(--muted);font-size:14.5px}
+.bigquote figcaption b{color:var(--fg)}
+
+/* carousel */
+.car{position:relative;margin-top:48px}
+.car__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.car__track::-webkit-scrollbar{display:none}
+.car__track>*{flex:0 0 min(360px,85%);scroll-snap-align:start}
+.car__nav{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.car__nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-size:20px;cursor:pointer}
+.car__nav button:hover{border-color:var(--purple-l)}
+
+/* FAQ */
+.faq{max-width:860px;margin:52px auto 0;display:grid;gap:12px}
+.faq details{border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:rgba(162,118,255,.45)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 32px 20px 0;font-weight:700;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--neon)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:20px;color:var(--muted);font-size:15.5px}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.chips a{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px;font-weight:600}
+.chips a:hover{border-color:var(--purple-l);color:var(--purple-l)}
+
+/* blog */
+.featured-post{display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:var(--card);margin-top:40px}
+.featured-post .thumb{min-height:340px}
+.featured-post .body{padding:40px;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:left}
+.featured-post h2{font-size:clamp(24px,3vw,34px)}
+.thumb{display:grid;place-items:center;background:radial-gradient(circle at 25% 20%,rgba(127,58,237,.6),transparent 60%),radial-gradient(circle at 85% 90%,rgba(213,255,39,.25),transparent 55%),linear-gradient(160deg,#1b1229,#0b0a10)}
+.thumb svg{width:56px;height:56px;color:rgba(255,255,255,.55)}
+.post{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:transform .3s,border-color .3s}
+.post:hover{transform:translateY(-6px);border-color:rgba(162,118,255,.5)}
+.post .thumb{aspect-ratio:16/10}
+.post .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post h3{font-size:18px;line-height:1.35}
+.meta{display:flex;gap:10px;font-size:13px;color:var(--muted)}
+.meta span+span::before{content:"·";margin-right:10px}
+.sec-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sec-row h2{font-size:clamp(26px,3vw,36px)}
+
+/* case study detail */
+.back{display:inline-flex;gap:8px;font-size:14px;font-weight:600;color:var(--purple-l)}
+.kicker{margin-top:18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--neon)}
+.herostat{display:inline-flex;flex-direction:column;align-items:center;margin-top:36px;padding:22px 34px}
+.herostat b{font-size:46px;font-weight:800;line-height:1}
+.herostat small{margin-top:8px;color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:20px;overflow:hidden}
+.facts>div{padding:24px;border-right:1px solid var(--line)}
+.facts>div:last-child{border-right:0}
+.facts small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts b{display:block;margin-top:8px;font-size:15.5px;font-weight:600;line-height:1.5}
+.prose-block{max-width:820px}
+.prose-block p{margin-top:18px;font-size:17px;line-height:1.8;color:var(--muted)}
+.deep{padding:30px}
+.deep .num-badge{font-size:12px}
+.deep h3{margin:10px 0 18px;font-size:21px}
+.deep ul{display:grid;gap:10px}
+.deep li{position:relative;padding-left:20px;font-size:15px;color:var(--muted)}
+.deep li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--neon)}
+
+/* forms */
+.form{display:grid;gap:16px;padding:34px;text-align:left}
+.form label{display:grid;gap:8px;font-size:14px;font-weight:600}
+.form input,.form textarea,.form select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:400 15px var(--font)}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--purple-l);box-shadow:0 0 0 3px rgba(127,58,237,.25)}
+.form textarea{min-height:140px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .btn{width:100%}
+.form__msg{padding:14px 16px;border-radius:12px;background:rgba(213,255,39,.1);border:1px solid rgba(213,255,39,.35);font-size:14px}
+.form .muted-link{font-size:14px;color:var(--muted);text-align:center}
+.form .muted-link a{color:var(--neon)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;text-align:left}
+.contact-list{display:grid;gap:14px;margin-top:30px}
+.contact-list div{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.contact-list small{display:block;color:var(--muted);font-size:12.5px}
+.auth{max-width:460px;margin-inline:auto}
+
+/* legal pages */
+.legal{max-width:820px;margin-inline:auto}
+.legal h2{margin-top:44px;font-size:24px}
+.legal p,.legal li{margin-top:14px;font-size:16px;line-height:1.8;color:var(--muted)}
+.legal ul{list-style:disc;padding-left:22px}
+.legal .updated{color:var(--neon);font-size:14px;font-weight:600}
+.legal-note{margin-top:28px;padding:16px 18px;border-radius:14px;border:1px dashed rgba(213,255,39,.4);font-size:14px;color:var(--muted)}
+
+/* light theme for the components above */
+html[data-theme="light"] .compare-row,html[data-theme="light"] .member,html[data-theme="light"] .faq details,html[data-theme="light"] .chips a,html[data-theme="light"] .contact-list div,html[data-theme="light"] .car__nav button{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .featured-post,html[data-theme="light"] .post{background:#fff;border-color:rgba(0,0,0,.08)}
+html[data-theme="light"] .ic{color:var(--purple);background:rgba(127,58,237,.08)}
+html[data-theme="light"] .num-badge,html[data-theme="light"] .kicker,html[data-theme="light"] .pathcard .go,html[data-theme="light"] .small-note a,html[data-theme="light"] .faq summary::after{color:var(--purple)}
+html[data-theme="light"] .compare-row.good b{color:#3f6212}
+html[data-theme="light"] .chip-note{color:#000;background:var(--neon)}
+html[data-theme="light"] .deep li::before{background:var(--purple)}
+html[data-theme="light"] .form input,html[data-theme="light"] .form textarea,html[data-theme="light"] .form select{background:#fff;border-color:rgba(0,0,0,.14)}
+html[data-theme="light"] .legal .updated{color:var(--purple)}
+html[data-theme="light"] .phero .hero__glow{background:radial-gradient(55% 60% at 50% 0%,rgba(127,58,237,.14),transparent 70%),radial-gradient(30% 40% at 90% 80%,rgba(213,255,39,.3),transparent 70%)}
+html[data-theme="light"] .story__photo{box-shadow:0 20px 50px rgba(0,0,0,.12),0 0 0 6px rgba(127,58,237,.15)}
+
+@media (max-width:1080px){
+  .g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split-hero,.story,.contact-grid,.featured-post{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}.vs__mid{padding:4px 0}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>div:nth-child(2){border-right:0}.facts>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .story__photo{max-width:320px}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4,.g5,.steps,.form .row2,.facts{grid-template-columns:1fr}
+  .facts>div{border-right:0;border-bottom:1px solid var(--line)}
+  .phero{padding:80px 0 56px}
+  .featured-post .body{padding:26px}
+  .bigquote{padding:26px}
+  .form{padding:24px}
+}
+/* photos */
+.cover img,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cover{padding:0;overflow:hidden}
+.avatar,.av{overflow:hidden}
+.avatar img,.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.featured-post .thumb img{min-height:340px}
+.fcta .cta-row .btn{margin-top:0}
+a.cs__card{color:inherit}
+[hidden]{display:none!important}
+.hdr__nav a.is-current{color:var(--neon)}
+html[data-theme="light"] .hdr__nav a.is-current{color:var(--purple)}
+</style>
+</head>
+<body>
+<!-- NOTE: Clients, testimonials, numbers, partner badges, prices and photos are SAMPLE content for preview. Replace with real Bitzsol data before going live. -->
+<div class="bar4"><i></i><i></i></div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="hdr__logo" href="#home"><img src="assets/images/bitzsol-logo.png" alt="Bitzsol home"></a>
+    <nav class="hdr__nav" aria-label="Main">
+      <a href="#community">Community</a>
+      <div class="hdr__dd">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Solutions <span aria-hidden="true">▾</span></button>
+        <div class="hdr__menu">
+          <a href="#local-domination">Local Domination</a>
+          <a href="#paths">Personal Brand</a>
+          <a href="#paths">Sports Coaches</a>
+          <a href="#paths">Artists</a>
+          <a href="#restaurants">Restaurants</a>
+        </div>
+      </div>
+      <a href="#free-course">Free Course</a>
+      <a href="#spark-notes">Spark Notes</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hdr__right">
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch light / dark mode" title="Light / Dark">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary" href="#login">Portal Login</a>
+    </div>
+    <button class="hdr__toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- ==================== PAGE: home ==================== -->
+<div class="route" data-route="home" data-title="Bitzsol | Websites, AI and Automation for Brands">
+<!-- NOTE: Clients, testimonials, numbers, partner badges and prices are SAMPLE content for preview. Replace with real Bitzsol data before going live. -->
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero__grid">
+      <div>
+        <span class="pill">Build · Automate · Scale</span>
+        <h1>Build brands that <span class="tg">scale.</span> Systems that <span class="tg">work.</span></h1>
+        <p class="hero__sub">Websites • Branding • Automation • Growth systems</p>
+        <p class="hero__fine">One connected platform trusted by 100+ brands and creators.</p>
+        <span class="guar">90-Day “It's On Us” Guarantee</span>
+        <div class="hero__cta">
+          <a class="btn btn-primary" href="#contact">Book a Demo</a>
+          <a class="btn btn-ghost" href="#pricing">See Pricing</a>
+          <a class="hero__q" href="#contact">Have a question? Contact us</a>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="canvas">
+          <div class="canvas__grid" aria-hidden="true"></div>
+          <div class="canvas__head"><span><b>Your-Brand</b> / Production</span><span class="live">Live</span></div>
+          <div class="canvas__cards">
+            <div class="ccard"><div class="ccard__t">systems / blueprint</div><p>Funnel + stack mapped</p><p>Architecture ready</p></div>
+            <div class="ccard"><div class="ccard__t">Brand × automation <span>New</span></div><p class="m">No guesswork builds</p></div>
+          </div>
+          <a class="canvas__foot" href="#process">Open full process →</a>
+        </div>
+
+        <div class="mon">
+          <div class="bezel"><div class="screen">
+            <div class="screen__top"><span class="dots"><i></i><i></i><i></i></span><b>Bitzsol Performance</b><span class="live">Live</span></div>
+            <div class="screen__body">
+              <div class="stats3">
+                <div class="st"><p class="k">Revenue</p><p class="v">$48K</p><p class="d">/mo</p></div>
+                <div class="st"><p class="k">Avg ROAS</p><p class="v">2.4x</p><p class="d">blended</p></div>
+                <div class="st"><p class="k">Cost / lead</p><p class="v">-32%</p><p class="d">vs start</p></div>
+              </div>
+              <div class="chart" aria-hidden="true"><i style="height:30%"></i><i style="height:44%"></i><i style="height:38%"></i><i style="height:56%"></i><i style="height:48%"></i><i style="height:72%"></i><i style="height:88%"></i></div>
+              <p class="cap">Weekly performance, last 90 days</p>
+            </div>
+          </div></div>
+          <div class="stand" aria-hidden="true"><i></i><i></i></div>
+        </div>
+
+        <div class="dock">
+          <div class="chip"><p class="k">Pipeline health</p><p class="v">41%</p><p class="d">Leads → booked</p></div>
+          <div class="phone"><div class="pscreen">
+            <div class="notch" aria-hidden="true"></div>
+            <div class="cell"><p class="k">Weekly gains</p><p class="v" style="color:var(--neon)">+$6K</p></div>
+            <div class="cell"><p class="k">Booked calls</p><p class="v">8</p></div>
+            <div class="cell hl"><p class="k">AI agents live</p><p>Calls, texts, and chat answered 24/7</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillbar">
+      <div class="pills"><button class="on">Discover</button><button>Map</button><button>Build</button><button>Launch</button><button>Scale</button></div>
+      <button class="activity">Activity</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF + PARTNERS -->
+<div class="proof">
+  <div class="proof__stats">
+    <div><b>5M+</b><span>revenue generated</span></div>
+    <div><b>300K+</b><span>ad spend managed</span></div>
+    <div><b>3×</b><span>average ROAS</span></div>
+    <div><b>100+</b><span>brands and creators</span></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">
+    <span>Websites</span><span>Branding</span><span>Automation</span><span>Growth systems</span><span>AI agents 24/7</span><span>90-Day “It's On Us” Guarantee</span>
+    <span>Websites</span><span>Branding</span><span>Automation</span><span>Growth systems</span><span>AI agents 24/7</span><span>90-Day “It's On Us” Guarantee</span>
+  </div></div>
+</div>
+<div class="partners container">
+  <p>Certified &amp; trusted partners</p>
+  <div class="certs"><span class="cert">Google Partner</span><span class="cert">Meta Business Partner</span><span class="cert">HighLevel Certified</span><span class="cert">Shopify Partner</span></div>
+</div>
+
+<!-- SERVICES -->
+<div class="band-soft" style="position:relative">
+<section id="services" class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Services</p>
+    <h2>Everything you need to <span class="tg">grow</span>, not a bloated agency menu</h2>
+    <p>Pick what moves revenue. We connect web, brand, automation, and acquisition so your funnel behaves like one system.</p>
+  </div>
+  <div class="how">
+    <div>
+      <p class="eyebrow eyebrow--neon">How we work</p>
+      <h3>Bread and butter, <span class="tg">systems that compound</span></h3>
+      <p class="how__p">You do not need more tools or another agency. You need one connected system that gets you found, follows up automatically, and turns attention into booked revenue.</p>
+      <ul class="pillars">
+        <li>Get found first across Google, maps, and AI assistants, not buried under competitors.</li>
+        <li>Every call, text, and chat answered and followed up automatically, around the clock.</li>
+        <li>One dashboard tying SEO, ads, reviews, and CRM to real revenue.</li>
+      </ul>
+    </div>
+    <div class="flow">
+      <div class="flow__grid" aria-hidden="true"></div>
+      <p class="eyebrow eyebrow--neon">Your growth stack</p>
+      <p class="flow__t">One connected system, not scattered tools</p>
+      <div class="nodes">
+        <div class="node"><b>Site</b>Convert</div><span class="link"></span>
+        <div class="node"><b>Brand</b>Trust</div><span class="link"></span>
+        <div class="node"><b>Funnel</b>Capture</div><span class="link"></span>
+        <div class="node"><b>CRM</b>Nurture</div><span class="link"></span>
+        <div class="node"><b>Ads</b>Scale</div>
+      </div>
+      <div class="fpanel">
+        <div class="fpanel__h">Live pipeline <span class="synced">Synced</span></div>
+        <div class="fbars"><i style="height:72%"></i><i style="height:88%"></i><i style="height:65%"></i><i style="height:94%"></i><i style="height:78%"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="svc">
+    <div class="svc__card glass"><span class="svc__num">01</span><h3>Custom Websites &amp; Online Presence</h3><ul><li>Fast, high-converting sites</li><li>Built to book calls, not clicks</li></ul></div>
+    <div class="svc__card glass"><span class="svc__num">02</span><h3>Brand Strategy &amp; Identity</h3><ul><li>Positioning, voice &amp; visuals</li><li>Look as sharp as your offer</li></ul></div>
+    <div class="svc__card glass"><span class="svc__num">03</span><h3>AI-Powered Automation Systems</h3><ul><li>CRM &amp; funnel workflows</li><li>AI follow-up on autopilot</li></ul></div>
+    <div class="svc__card glass"><span class="svc__num">04</span><h3>Business Growth Consulting</h3><ul><li>Offers, pricing &amp; ops mapped</li><li>Revenue architecture that fits</li></ul></div>
+    <div class="svc__card glass"><span class="svc__num">05</span><h3>Performance Marketing</h3><ul><li>Paid acquisition with clear ROAS</li><li>Creative testing &amp; attribution</li></ul></div>
+    <div class="svc__card glass"><span class="svc__num">06</span><h3>Bitzsol Portals Membership</h3><ul><li>Community, templates &amp; playbooks</li><li>For operators who ship</li></ul></div>
+  </div>
+</section>
+</div>
+
+<!-- PROCESS -->
+<div class="band-deep" style="position:relative">
+<section id="process" class="section container">
+  <div class="head">
+    <span class="eyebrow">Process</span>
+    <h2>From Vision to <span class="tg">Reality</span></h2>
+    <p>Six steps from discovery to scalable revenue, with clear deliverables at every stage.</p>
+  </div>
+  <div class="tl">
+    <div class="tl__line" aria-hidden="true"></div>
+    <div class="tl__n" style="--n:#D5FF27"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><span class="tl__num">01</span><h3>Discovery &amp; Goals</h3><p>Align on revenue targets, constraints, and your 90-day win.</p><span class="tl__b">Kickoff in 48 hours</span></div>
+    <div class="tl__n" style="--n:#A276FF"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><span class="tl__num">02</span><h3>Systems Audit &amp; Modernization</h3><p>Map your stack, gaps, and the fastest path to modern ops.</p><span class="tl__b">Full stack audited</span></div>
+    <div class="tl__n" style="--n:#D5FF27"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div><span class="tl__num">03</span><h3>AI Website + Bitzsol Portals Build</h3><p>Ship your site, portal, and core integrations in tight loops.</p><span class="tl__b">Live in weeks</span></div>
+    <div class="tl__n" style="--n:#A276FF"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-12h-8l1-8z"/></svg></div><span class="tl__num">04</span><h3>Automation Agents Live</h3><p>CRM, follow-up, and AI agents running without manual drag.</p><span class="tl__b">Runs 24/7 on autopilot</span></div>
+    <div class="tl__n" style="--n:#D5FF27"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><span class="tl__num">05</span><h3>Socials, Leads &amp; Partnerships</h3><p>Paid social, lead gen, and partner channels wired to revenue.</p><span class="tl__b">Pipeline that compounds</span></div>
+    <div class="tl__n" style="--n:#A276FF"><div class="tl__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div><span class="tl__num">06</span><h3>Launch &amp; Scale</h3><p>Go live, optimize conversion, and compound with our growth loop.</p><span class="tl__b">Scale without chaos</span></div>
+  </div>
+</section>
+</div>
+
+<!-- SYSTEMS -->
+<div class="band-deep" style="position:relative">
+<section id="systems" class="section container">
+  <div class="sys">
+    <div>
+      <div class="head">
+        <p class="eyebrow">Systems</p>
+        <h2>AI-powered systems for businesses ready to <span class="tg">scale</span></h2>
+        <p>Most businesses don't need more ads. They need to be found first, contacted automatically, and chosen before competitors are even discovered.</p>
+      </div>
+      <ul class="sys__list">
+        <li style="--c:#A276FF"><i></i>300+ optimized listings across Google, Apple, ChatGPT, Siri, Alexa, and Grok</li>
+        <li style="--c:#D5FF27"><i></i>AI calling, texting, and chat agents that answer, follow up, and book 24/7</li>
+        <li style="--c:#7F3AED"><i></i>One Bitzsol System dashboard for SEO, ads, calls, reviews, and CRM</li>
+      </ul>
+      <a class="btn btn-neon" href="#local-domination" style="margin-top:36px">Book a Systems Audit</a>
+    </div>
+    <div class="panel glass">
+      <div class="blob blob1" aria-hidden="true"></div><div class="blob blob2" aria-hidden="true"></div>
+      <div class="panel__in">
+        <div class="panel__h"><span>Live pipeline</span><span class="synced">Synced</span></div>
+        <div class="prow"><span>Qualified leads (30d)</span><b>312</b><em>+22%</em></div>
+        <div class="prow"><span>Booked calls</span><b>41</b><em>+18%</em></div>
+        <div class="prow"><span>Show rate</span><b>84%</b><em>+6 pts</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <span class="eyebrow">Featured</span>
+    <h2>Real Results. Real <span class="tg">Modernizations</span>.</h2>
+    <p>Bitzsol Portals plus automation driving revenue for restaurants, healthcare, retail, and e-commerce brands.</p>
+  </div>
+  <div class="cs">
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Restaurant</span><h3>Karachi Grill House</h3><p>Local SEO, a Google Business Profile, and an AI booking assistant took a two-location restaurant from walk-ins only to a full online reservation book.</p><div class="metric"><div><span class="k">Monthly Bookings</span><b>600+</b></div><div><span class="k">Google Ranking</span><b>#1</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Healthcare</span><h3>CareFirst Dental</h3><p>A new website, Google Ads, and automated follow-up filled the calendar for a three-clinic dental practice.</p><div class="metric"><div><span class="k">New Patients</span><b>45+/mo</b></div><div><span class="k">Cost / Lead</span><b>-38%</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/5490970/pexels-photo-5490970.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">E-Commerce &amp; Retail</span><h3>Noor Apparel</h3><p>A fashion label scaled online sales with a conversion-focused store, Meta ads, and email automation.</p><div class="metric"><div><span class="k">Monthly Revenue</span><b>$85K+</b></div><div><span class="k">Ad Spend</span><b>3.4X ROAS</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Real Estate</span><h3>Skyline Realty</h3><p>AI chat and calling agents now answer every property inquiry in seconds and book viewings around the clock.</p><div class="metric"><div><span class="k">Qualified Leads</span><b>220+/mo</b></div><div><span class="k">Response Time</span><b>&lt;1 min</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+  </div>
+  <div class="center"><a class="btn btn-ghost" href="#case-studies">View all case studies</a></div>
+</section>
+</div>
+
+<!-- WORK -->
+<div class="band-grid" style="position:relative">
+<section id="work" class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Work</p>
+    <h2><span class="tg">Outcomes</span> you can measure, not portfolio filler</h2>
+    <p>Personal brands that started from zero and built something real with our systems.</p>
+  </div>
+  <div class="work">
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><h3>Ayesha Khan<span class="role">Fitness Coach</span></h3><p>Turned a free workout guide into a paid online coaching program.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$42,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><h3>Bilal Ahmed<span class="role">Business Coach</span></h3><p>Built a high-ticket mentorship offer with automated booking.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$68,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><h3>Sara Malik<span class="role">Digital Artist</span></h3><p>Launched a print shop and commission funnel from her Instagram.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$18,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><h3>Usman Tariq<span class="role">Football Trainer</span></h3><p>Filled weekend camps with a booking site and SMS reminders.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$25,000+</b></div></div></article>
+  </div>
+</section>
+</div>
+
+<!-- TRUSTBAR -->
+<div class="trust"><div class="container trust__row">
+  <div><b class="tg">5M+</b><span>revenue generated</span></div>
+  <div><b class="tg">300K+</b><span>ad spend managed</span></div>
+  <div><b class="tg">3×</b><span>average ROAS</span></div>
+</div></div>
+
+<!-- TESTIMONIALS -->
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">Proof</p>
+    <h2>Trusted by the <span class="tg">best</span> in business</h2>
+    <p>Real founders, real operators, real results. Businesses up top, personal brands below.</p>
+    <div class="rating"><span class="stars">★★★★★</span><span><b style="color:var(--fg)">4.9</b> from the clients we've built for, across every industry we serve.</span></div>
+  </div>
+  <div class="tfeat">
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Bitzsol rebuilt our website and set up online bookings in a few weeks. Our weekend tables now fill days in advance, and the review requests go out on their own. We have never been this busy.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>Karachi Grill House</b><small>Restaurant</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>We tried ads before with no real results. Bitzsol connected our site, Google Ads, and follow-up messages into one system, and new patient bookings went up within the first month.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>CareFirst Dental</b><small>Healthcare</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>The team understood our brand from day one. Our store converts better, our ads finally make money, and the email flows bring customers back every month.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/5490970/pexels-photo-5490970.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>Noor Apparel</b><small>E-Commerce</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>The AI agent answers every inquiry instantly, even at midnight. Our agents only talk to serious buyers now, and our booked viewings have more than doubled.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>Skyline Realty</b><small>Real Estate</small></span></figcaption></figure>
+  </div>
+  <div class="tmarq"><div class="tmarq__track">
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Bitzsol helped me launch my first paid program. Within a week of going live I had my first sign-ups.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><span><b>Ayesha Khan</b><small>Fitness Coach</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Calls are booked automatically and I get a text before every one. I just show up and coach.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><span><b>Bilal Ahmed</b><small>Business Coach</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>My art finally has a proper home online, and commissions come in through a simple form.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><span><b>Sara Malik</b><small>Digital Artist</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Parents book camp slots from their phones and get reminders. No more chasing payments.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><span><b>Usman Tariq</b><small>Football Trainer</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>One dashboard for my leads, messages, and payments. It saves me hours every week.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/36.jpg" alt="" loading="lazy"></span><span><b>Hamza Siddiqui</b><small>Consultant</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Bitzsol helped me launch my first paid program. Within a week of going live I had my first sign-ups.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><span><b>Ayesha Khan</b><small>Fitness Coach</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Calls are booked automatically and I get a text before every one. I just show up and coach.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><span><b>Bilal Ahmed</b><small>Business Coach</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>My art finally has a proper home online, and commissions come in through a simple form.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><span><b>Sara Malik</b><small>Digital Artist</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Parents book camp slots from their phones and get reminders. No more chasing payments.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><span><b>Usman Tariq</b><small>Football Trainer</small></span></figcaption></figure>
+    <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>One dashboard for my leads, messages, and payments. It saves me hours every week.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/36.jpg" alt="" loading="lazy"></span><span><b>Hamza Siddiqui</b><small>Consultant</small></span></figcaption></figure>
+  </div></div>
+</section>
+</div>
+
+<!-- FOUNDER -->
+<div class="band-deep" style="position:relative">
+<section id="about" class="section container">
+  <div class="founder">
+    <div class="founder__photo"><img src="assets/images/ghulam-ali.png" alt="Ghulam Ali, Founder of Bitzsol"></div>
+    <div class="founder__body">
+      <p class="eyebrow">Founder</p>
+      <h2><span class="tg">Ghulam</span> Ali</h2>
+      <p class="founder__lead">Thanks for checking us out. We're on a mission to help businesses embrace modern technology, rethink processes, and elevate experiences.</p>
+      <p class="b">I started Bitzsol to give business owners one connected platform for their brand, marketing, and automation. Today our team builds the websites, AI agents, and funnels that turn attention into booked revenue, so owners can focus on running the business.</p>
+      <a class="feature" href="#community">Read the Bitzsol story →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PRICING -->
+<div class="band-soft" style="position:relative">
+<section id="pricing" class="section container pricing">
+  <div class="head">
+    <span class="ppill">Choose your plan</span>
+    <h2>Tailored solutions for <span class="tg">your growth</span></h2>
+    <p>Pick the option that fits where your business is today. Upgrade any time as you scale.</p>
+  </div>
+  <div class="billing"><div class="billing__in" role="group" aria-label="Billing period">
+    <button type="button" data-mode="monthly">Monthly</button>
+    <button type="button" data-mode="annual" class="on">Annually <span class="save">Save 40%</span></button>
+  </div></div>
+  <div class="plans">
+    <article class="plan">
+      <h3>Starter</h3><p class="blurb">Perfect for personal brands, coaches, and creators.</p>
+      <div class="price"><b data-m="$161" data-a="$97">$97</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $297 one-time setup</p>
+      <a class="btn btn-ghost" href="#contact">Get Started</a>
+      <p class="fhead">What's included</p>
+      <div class="feats"><p>Done-for-you one-page website</p><p>Social media automations</p><p>Calendar + appointment booking</p><p>Private community</p><p>Domain + hosting included</p><p>Business phone number</p><p>Email and SMS marketing</p><p>Document signing + contracts</p><p>Payments + invoicing</p></div>
+    </article>
+    <article class="plan plan--pop"><span class="badge">Most Popular</span>
+      <h3>Small Business</h3><p class="blurb">For established businesses ready to grow locally.</p>
+      <div class="price"><b data-m="$495" data-a="$297">$297</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $997 one-time setup</p>
+      <a class="btn btn-neon" href="#contact">Get Started</a>
+      <p class="fhead">Everything in Starter, plus</p>
+      <div class="feats"><p>Full multi-page business website</p><p>Local SEO + Google Business Profile</p><p>Done-for-you Google posting</p><p>Phone system with call recording</p><p>Automated review generation</p><p>Advanced business automations</p></div>
+    </article>
+    <article class="plan">
+      <h3>Pro</h3><p class="blurb">Full-scale growth with AI and done-for-you everything.</p>
+      <div class="price"><b data-m="$828" data-a="$497">$497</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $1,997 one-time setup</p>
+      <a class="btn btn-ghost" href="#contact">Get Started</a>
+      <p class="fhead">Everything in Small Business, plus</p>
+      <div class="feats"><p>Premium site build or full revamp</p><p>AI Bitzsol Portal suite</p><p>Listed in 300+ directories with AI tools</p><p>Fully optimized SEO + Google Business Profile</p><p>AI caller agent</p><p>Monthly strategy call with our team</p></div>
+    </article>
+  </div>
+  <div class="software">
+    <div><h4>Just want the software?</h4><p>Start free for 30 days, then <b style="color:var(--fg)">$97/mo</b>. Full platform access, set it up yourself.</p></div>
+    <a class="btn btn-ghost" href="#login">Start free for 30 days</a>
+  </div>
+  <div class="partner">
+    <div class="partner__b">
+      <span class="ptag">By application • Waitlist</span>
+      <h3>Brand <span class="tg">Partnership</span></h3>
+      <p>For a select few brands ready to scale with us directly: 1:1 access to Ghulam, a revenue-share model where we win when you win, and a limited number of partner slots.</p>
+    </div>
+    <a class="btn btn-neon" href="#contact">Request to Join Waitlist</a>
+  </div>
+</section>
+</div>
+
+<!-- FINAL CTA -->
+<section id="talk" class="section container">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <h2>Want to talk to <span class="tg">our team?</span></h2>
+    <p>Book a demo if you need a more tailored conversation about your growth. No fluff, no pitch deck.</p>
+    <a class="btn btn-primary" href="#contact">Book a Demo</a>
+  </div>
+</section>
+
+
+</div>
+<!-- ==================== PAGE: community ==================== -->
+<div class="route" data-route="community" data-title="Bitzsol Community | Systems for Creators" hidden>
+<!-- NOTE: Member names, results and testimonials on this page are SAMPLE content. Replace before going live. -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <span class="pill">The Bitzsol Community</span>
+    <h1>Passion Doesn't Pay You. <span class="tg">Systems Do.</span></h1>
+    <p class="lead">Most creators post and pray. Bitzsol members build personal brands that generate income, authority, and freedom, without burning out or going viral first.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Start The Quiz →</a>
+      <a class="btn btn-ghost" href="#login">Get Started For Free</a>
+    </div>
+    <p class="small-note">New here? <a href="#free-course">Join the free community →</a></p>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Our Members</p>
+    <h2>Join Our Fellow <span class="tg">Bitzsol Creators</span></h2>
+    <p><a href="#" style="color:var(--neon);font-weight:700">@bitzsol</a> · Follow along</p>
+  </div>
+  <div class="members">
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><span><b>Ayesha Khan</b><small>12.4K Followers · Fitness Coach</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><span><b>Bilal Ahmed</b><small>8,900 Followers · Business Coach</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><span><b>Sara Malik</b><small>21.7K Followers · Digital Artist</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><span><b>Usman Tariq</b><small>5,300 Followers · Football Trainer</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/men/36.jpg" alt="" loading="lazy"></span><span><b>Hamza Siddiqui</b><small>3,100 Followers · Consultant</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy"></span><span><b>Zara Rehman</b><small>44.2K Followers · Lifestyle Creator</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/women/52.jpg" alt="" loading="lazy"></span><span><b>Dr. Fatima Noor</b><small>2,400 Followers · Doctor</small></span></div>
+    <div class="member"><span class="av"><img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" loading="lazy"></span><span><b>Ali Raza</b><small>67.5K Followers · Music Producer</small></span></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">The Bitzsol Edge</p>
+    <h2>What You'll Gain On Your <span class="tg">Bitzsol Quest</span></h2>
+  </div>
+  <div class="grid g3">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Become The Expert In Demand</h3><p>Position yourself as the obvious choice in your niche so the right audience finds you, follows you, and pays you.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Systems That Sell</h3><p>Build content and monetization systems that generate revenue even when you're offline. No hustle culture required.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.5 1.1 2.8 2.5 2.8z"/></svg></span><h3>Build Your Brand</h3><p>Create a personal brand identity so clear your audience knows exactly who you are and why they need to follow you.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-12h-8l1-8z"/></svg></span><h3>Automate &amp; Grow</h3><p>Use AI and automation to multiply your output without multiplying your hours. Work smarter, grow faster.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>Be Held Accountable</h3><p>Surround yourself with serious creators who push each other forward. Community is the variable most people miss.</p></div>
+    <div class="fcard glass" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px"><h3 style="margin:0">Ready to see if you fit?</h3><a class="btn btn-neon" href="#contact">Start The Quiz</a></div>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Be Honest With Yourself</p>
+    <h2>This Community Isn't For Everyone. <span class="tg">And That's The Point.</span></h2>
+  </div>
+  <div class="vs">
+    <div class="vs__box glass"><h4>Not a fit if you…</h4><ul class="xlist">
+      <li>Are looking for overnight results without real effort</li>
+      <li>Refuse to invest in building real systems for your brand</li>
+      <li>Want someone else to do everything for you</li>
+      <li>Are not willing to show up consistently</li>
+      <li>Think followers are the same as an income</li>
+    </ul></div>
+    <div class="vs__mid">VS</div>
+    <div class="vs__box glass good"><h4>This is built for you if you…</h4><ul class="vlist">
+      <li>Have a passion you know can become a business</li>
+      <li>Are ready to build a brand, not just an audience</li>
+      <li>Want a proven system instead of guessing what to post</li>
+      <li>Crave a community of serious creators around you</li>
+      <li>Know your expertise is worth more than you charge</li>
+    </ul></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#contact">Take The Quiz &amp; See If You Qualify</a></div>
+</section>
+</div>
+
+<div class="band-grid" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Work</p>
+    <h2><span class="tg">Outcomes</span> you can measure, not portfolio filler</h2>
+    <p>Personal brands that started from zero and built something real with our systems.</p>
+  </div>
+  <div class="work">
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><h3>Ayesha Khan<span class="role">Fitness Coach</span></h3><p>Turned a free workout guide into a paid online coaching program.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$42,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><h3>Bilal Ahmed<span class="role">Business Coach</span></h3><p>Built a high-ticket mentorship offer with automated booking.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$68,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><h3>Sara Malik<span class="role">Digital Artist</span></h3><p>Launched a print shop and commission funnel from her Instagram.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$18,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><h3>Usman Tariq<span class="role">Football Trainer</span></h3><p>Filled weekend camps with a booking site and SMS reminders.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$25,000+</b></div></div></article>
+  </div>
+  <div class="callout">
+    <p>Not there yet? That's the point. Start where you are. We'll build from there.</p>
+    <div class="cta-row" style="margin-top:0"><a class="btn btn-primary" href="#contact">Take The Quiz &amp; See If You Qualify</a><a class="btn btn-ghost" href="#free-course">Not ready? Try the Free 5-Day Challenge</a></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">Inside The Community</p>
+    <h2>How We Help You <span class="tg">Grow</span></h2>
+  </div>
+  <div class="grid g3">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span><h3>Weekly Community Calls</h3><p>Every week we get live together to review what's working, tackle your blocks, and keep momentum high. This is where breakthroughs happen.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Private Chat &amp; App Access</h3><p>24/7 access to a private community app where members share wins, get feedback, and support each other in real time. You're never building alone.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><h3>Expert Systems Training</h3><p>Step-by-step courses on content strategy, personal branding, monetization, and AI automation. Built for creators serious about turning passion into profit.</p></div>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Peace Of Mind</p>
+    <h2>What You Won't Have To <span class="tg">Worry About</span></h2>
+    <p>When you join Bitzsol, the questions that have been keeping you stuck stop being questions.</p>
+  </div>
+  <div class="glass" style="max-width:900px;margin:52px auto 0;padding:36px">
+    <ul class="vlist" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 32px">
+      <li>Figuring out what to post every single day</li>
+      <li>Wondering if your content is actually working</li>
+      <li>Being stuck with no one to ask</li>
+      <li>Wasting hours on strategies that don't convert</li>
+      <li>Posting into the void with zero feedback</li>
+      <li>Building an audience with no plan to monetize</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+<section id="paths" class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Choose Your Path</p>
+    <h2>Your Pathways Inside <span class="tg">The Community</span></h2>
+    <p>Every member gets access to a Bitzsol Portal, a curated system built for your specific type of creative business.</p>
+  </div>
+  <div class="grid g3">
+    <a class="pathcard glass fcard" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><h3>Brands &amp; Creators</h3><p>Build your personal brand, grow your audience, and monetize your passion with proven systems.</p><span class="go">Explore path →</span></a>
+    <a class="pathcard glass fcard" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>Sports Coaches</h3><p>Add online training programs and social presence to your coaching business without the tech headaches.</p><span class="go">Explore path →</span></a>
+    <a class="pathcard glass fcard" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Artists</h3><p>Turn your music, art, or creative gift into a sustainable brand that fans pay to be part of.</p><span class="go">Explore path →</span></a>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">Simple 3-Step Process</p>
+    <h2>Quiz <span class="tg">→ Trial Flow</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step glass"><span class="num-badge">STEP 1</span><h3>Take The Quiz</h3><p>Answer a few honest questions to see if Bitzsol is the right fit for where you're going.</p></div>
+    <div class="step glass"><span class="num-badge">STEP 2</span><h3>Activate 30-Day Trial</h3><p>Full community access, all courses, weekly calls, and your Bitzsol Portal for 30 days.</p></div>
+    <div class="step glass"><span class="num-badge">STEP 3</span><h3>Turn Passion Into Profit</h3><p>Build your system, grow your brand, and join the creators already monetizing their gifts.</p></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#contact">Start The Quiz Now</a></div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="story">
+    <div class="story__photo"><img src="assets/images/ghulam-ali.png" alt="Ghulam Ali, Founder of Bitzsol"></div>
+    <div>
+      <p class="eyebrow">Your Guide</p>
+      <h2 style="margin-top:14px;font-size:clamp(28px,3.6vw,40px)">I Will Guide You To <span class="tg">Business Success And Growth.</span></h2>
+      <p>I have spent my career helping brands grow with digital marketing, websites, and systems. I learned how to build audiences and turn content into clients by doing the work, one project at a time.</p>
+      <p>Bitzsol was built with one mission: help businesses and creators embrace modern technology, rethink their processes, and elevate the experiences they deliver.</p>
+      <p>If you're willing to do the work, we will give you the system.</p>
+      <div class="sig"><div><b>Ghulam Ali</b><small>Founder · Bitzsol</small></div><a class="btn btn-ghost" href="#about">Read Ghulam's Story →</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Member Stories</p>
+    <h2>What Our <span class="tg">Members Say</span></h2>
+    <p>Real results from personal brands built inside Bitzsol.</p>
+  </div>
+  <div class="car" data-carousel>
+    <div class="car__track">
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Before Bitzsol I was posting every day and getting nowhere. They helped me see I didn't have a content problem, I had a positioning problem. Once that clicked, everything changed.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy"></span><span><b>Zara Rehman</b><small>Lifestyle Creator · 44.2K Followers</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>As a doctor I never thought I could build a real personal brand online. Bitzsol gave me both the system and the confidence to show up.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/52.jpg" alt="" loading="lazy"></span><span><b>Dr. Fatima Noor</b><small>Doctor · Personal Brand Builder</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>The weekly calls and accountability alone are worth it. This is the first place I felt surrounded by people who want to see me win.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/36.jpg" alt="" loading="lazy"></span><span><b>Hamza Siddiqui</b><small>Consultant</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Bitzsol gave me a real system for turning my art into a business. Commissions now come in through one simple page.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><span><b>Sara Malik</b><small>Digital Artist · 21.7K Followers</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>I had the talent but no idea how to build a brand around it. Now I have a platform people follow and invest in.</blockquote><figcaption class="by"><span class="av"><img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" loading="lazy"></span><span><b>Ali Raza</b><small>Music Producer · 67.5K Followers</small></span></figcaption></figure>
+    </div>
+    <div class="car__nav"><button type="button" data-dir="prev" aria-label="Previous">‹</button><button type="button" data-dir="next" aria-label="Next">›</button></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <p class="eyebrow eyebrow--neon" style="position:relative">The Choice Is Yours</p>
+    <h2 style="margin-top:14px">Final <span class="tg">Invitation</span></h2>
+    <p>Passion is a starting point, not a business plan. Your brand, your audience, and your income are on the other side of a real system. Not ready to commit? The Free 5-Day Challenge is completely free.</p>
+    <div class="cta-row" style="position:relative"><a class="btn btn-primary" href="#contact">Start The Quiz</a><a class="btn btn-ghost" href="#login">Get Started For Free</a></div>
+    <p class="small-note" style="position:relative">New here? <a href="#free-course">Join the free community →</a></p>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: local-domination ==================== -->
+<div class="route" data-route="local-domination" data-title="Local Domination System | Bitzsol" hidden>
+<!-- NOTE: Results, stats, prices and testimonials on this page are SAMPLE content. Replace before going live. -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <span class="pill">The Bitzsol System AI Engine</span>
+    <h1>AI-Powered Systems For Businesses <span class="tg">Ready To Scale</span></h1>
+    <p class="lead">Most businesses don't need more ads. They need to be found first, contacted automatically, and chosen before competitors are even discovered. Bitzsol replaces scattered tools and guesswork with one AI-powered system that drives discovery, contact, and conversion across search, calls, and reviews.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#plans">See Plans &amp; Pricing</a>
+      <a class="btn btn-ghost" href="#contact">Book a Demo</a>
+    </div>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Proof, Not Promises</p>
+    <h2>What Our System Produces <span class="tg">Across Current Clients</span></h2>
+  </div>
+  <div class="grid g5">
+    <div class="statcard glass"><b class="tg">20 to 40</b><p>Qualified leads per month on average for service-based businesses</p></div>
+    <div class="statcard glass"><b class="tg">Up to 35%</b><p>Increase in organic search traffic</p></div>
+    <div class="statcard glass"><b class="tg">4 to 5x</b><p>Return on ad spend from optimized paid campaigns</p></div>
+    <div class="statcard glass"><b class="tg">Up to 80%</b><p>Faster response on inbound calls and messages</p></div>
+    <div class="statcard glass"><b class="tg">90 Days</b><p>To rank on the first page of Google for local searches</p></div>
+  </div>
+  <div class="callout"><p>If you can't measure it, it doesn't matter.</p><a class="btn btn-primary" href="#contact">Book a Demo</a></div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="split-hero" style="text-align:left">
+    <div>
+      <p class="eyebrow">The Real Problem</p>
+      <h2 style="margin-top:14px;font-size:clamp(30px,4vw,44px)">Your Competitors Are Not Better. They Are <span class="tg">Easier To Find.</span></h2>
+      <p style="margin-top:18px;color:var(--muted);font-size:17px">Visibility beats quality every time.</p>
+      <a class="btn btn-primary" href="#plans" style="margin-top:28px">See Plans &amp; Pricing</a>
+    </div>
+    <div class="glass" style="padding:32px"><ul class="xlist">
+      <li>Not showing up for high-intent searches like "dentist near me" or "restaurant near me"</li>
+      <li>Too few reviews for Google and AI assistants to confidently recommend your business</li>
+      <li>Missing from 300+ directories and AI data sources that power Siri, Alexa, ChatGPT, and Grok</li>
+      <li>Lost opportunities from missed calls, slow responses, and unanswered chats</li>
+      <li>Paying for ads without clear attribution or insight into what actually converts</li>
+    </ul></div>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">Manual vs Automated</p>
+    <h2>The Old Way Is Manual. The Bitzsol Way Is <span class="tg">AI Powered.</span></h2>
+  </div>
+  <div class="vs">
+    <div class="vs__box glass"><h4>Old Way <small style="display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:500">Before · Low Google Visibility</small></h4><ul class="oldlist">
+      <li>Hoping people find you</li><li>Missed calls and late replies</li><li>Forgotten website chats</li><li>Slow review responses</li><li>Disconnected tools</li><li>Guesswork in ads</li>
+    </ul></div>
+    <div class="vs__mid">→</div>
+    <div class="vs__box glass good"><h4>Bitzsol Way <small style="display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:500">After · Dominating Local Visibility</small></h4><ul class="vlist">
+      <li>300+ optimized listings across Google, Apple, Siri, Alexa, and Grok</li>
+      <li>AI calling and texting agents that answer, follow up, and book</li>
+      <li>AI chat assistant that responds 24/7</li>
+      <li>AI review manager that replies in your tone within minutes</li>
+      <li>One Bitzsol System dashboard for SEO, calls, reviews, and CRM</li>
+      <li>AI optimization that learns from your data and improves every week</li>
+    </ul></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#plans">See Plans &amp; Pricing</a></div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">One System, Six Engines</p>
+    <h2>The Bitzsol System <span class="tg">AI Engine</span></h2>
+    <p>One system that improves visibility, communication, and conversion.</p>
+  </div>
+  <div class="grid g3">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="m21 21-4.3-4.3"/></svg></span><h3>AI Visibility Engine</h3><p>SEO, local map pack, and more than 300 listings with full voice search coverage.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>AI Call And Text Agents</h3><p>Answer, follow up, and book automatically so you never miss a lead or a booking.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>AI Chat And Review Manager</h3><p>Responds to customer questions and reviews in real time, in your tone of voice.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>AI Website And Landing Page Optimization</h3><p>We create pages customers understand and act on, so more visitors convert.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Growth Dashboard</h3><p>View calls, reviews, performance metrics, and growth insights all in one place.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><h3>AI Ads And Marketing Engine</h3><p>Paid Meta and Google Ads plus email and SMS automation that scales every campaign and re-engages every lead.</p></div>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Built For Local</p>
+    <h2>Built For Every Local Industry That Needs To <span class="tg">Be Found First</span></h2>
+    <p>Restaurants, retail, clinics, med spas, gyms, gas stations, local services, hospitality. If customers search for you, we help them find you and choose you first.</p>
+  </div>
+  <div class="grid g2" style="max-width:980px;margin-inline:auto">
+    <div class="glass" style="padding:32px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3 style="margin:18px 0 18px;font-size:21px">Medical Professionals</h3><ul class="vlist"><li>Automated reminders that reduce no-shows without annoying patients</li><li>A clear, professional web presence that feels like your practice</li><li>Get 20 to 40+ new patient inquiries every month</li></ul></div>
+    <div class="glass" style="padding:32px"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h3 style="margin:18px 0 18px;font-size:21px">Local Community Growth</h3><ul class="vlist"><li>Rank on page one of Google and AI search</li><li>Turn happy customers into raving reviews</li><li>Build a community, not just foot traffic</li></ul></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#plans">See Plans &amp; Pricing</a></div>
+</section>
+</div>
+
+<div class="partners container">
+  <p>Certified &amp; trusted partners</p>
+  <div class="certs"><span class="cert">Google Partner</span><span class="cert">Meta Business Partner</span><span class="cert">HighLevel Certified</span><span class="cert">Shopify Partner</span></div>
+</div>
+
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Real Results</p>
+    <h2>What Happens When A Real System <span class="tg">Runs Your Growth</span></h2>
+  </div>
+  <div class="cs">
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Restaurant</span><h3>Karachi Grill House</h3><p>Local SEO, a Google Business Profile, and an AI booking assistant took a two-location restaurant from walk-ins only to a full online reservation book.</p><div class="metric"><div><span class="k">Monthly Bookings</span><b>600+</b></div><div><span class="k">Google Ranking</span><b>#1</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Healthcare</span><h3>CareFirst Dental</h3><p>A new website, Google Ads, and automated follow-up filled the calendar for a three-clinic dental practice.</p><div class="metric"><div><span class="k">New Patients</span><b>45+/mo</b></div><div><span class="k">Cost / Lead</span><b>-38%</b></div></div><a class="cs__link" href="#case-studies">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/5490970/pexels-photo-5490970.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">E-Commerce &amp; Retail</span><h3>Noor Apparel</h3><p>A fashion label scaled online sales with a conversion-focused store, Meta ads, and email automation.</p><div class="metric"><div><span class="k">Monthly Revenue</span><b>$85K+</b></div><div><span class="k">Ad Spend</span><b>3.4X ROAS</b></div></div><a class="cs__link" href="#case-studies">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Real Estate</span><h3>Skyline Realty</h3><p>AI chat and calling agents now answer every property inquiry in seconds and book viewings around the clock.</p><div class="metric"><div><span class="k">Qualified Leads</span><b>220+/mo</b></div><div><span class="k">Response Time</span><b>&lt;1 min</b></div></div><a class="cs__link" href="#case-studies">See full case study →</a></div></article>
+  </div>
+  <div class="cta-row"><a class="btn btn-ghost" href="#case-studies">View All Case Studies</a><a class="btn btn-primary" href="#contact">Schedule A Demo</a></div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section id="plans" class="section container pricing">
+  <div class="head">
+    <span class="ppill">Simple, Honest Pricing</span>
+    <h2>Plans Built For Where <span class="tg">You Are Right Now</span></h2>
+    <p>Start where you are, scale when you're ready. Annual billing saves you up to 40%.</p>
+  </div>
+  <div class="billing"><div class="billing__in" role="group" aria-label="Billing period">
+    <button type="button" data-mode="monthly">Monthly</button>
+    <button type="button" data-mode="annual" class="on">Annual <span class="save">Save 40%</span></button>
+  </div></div>
+  <div class="plans">
+    <article class="plan plan--pop"><span class="badge">Most Popular</span>
+      <h3>Small Business</h3><p class="blurb">For established businesses ready to grow locally.</p>
+      <div class="price"><b data-m="$297" data-a="$178">$178</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $997 one-time setup</p>
+      <a class="btn btn-neon" href="#contact">Get Started</a>
+      <div class="feats" style="margin-top:22px"><p>Full multi-page business website</p><p>Local SEO + Google Business Profile</p><p>Done-for-you Google posting</p><p>Phone system with call recording</p><p>Automated review generation</p><p>Advanced business automations</p></div>
+    </article>
+    <article class="plan">
+      <h3>Pro</h3><p class="blurb">Full-scale growth with AI and done-for-you everything.</p>
+      <div class="price"><b data-m="$497" data-a="$298">$298</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $1,997 one-time setup</p>
+      <a class="btn btn-ghost" href="#contact">Get Started</a>
+      <p class="fhead">Everything in Small Business, plus</p>
+      <div class="feats"><p>Premium site build or full revamp</p><p>AI Bitzsol Portal suite</p><p>Listed in 300+ directories with AI tools</p><p>Fully optimized SEO + Google Business Profile</p><p>AI caller agent</p><p>Monthly strategy call with our team</p></div>
+    </article>
+    <article class="plan">
+      <span class="tag" style="margin-bottom:12px">HIPAA Compliant</span>
+      <h3>HIPAA Pro</h3><p class="blurb">For clinics and practices that need AI automation inside HIPAA rules.</p>
+      <div class="price"><b data-m="$997" data-a="$598">$598</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $2,997 one-time setup</p>
+      <a class="btn btn-ghost" href="#contact">Get Started</a>
+      <p class="fhead">Everything in Pro, plus</p>
+      <div class="feats"><p>HIPAA-compliant CRM, forms, and patient messaging</p><p>Business Associate Agreement (BAA) included</p><p>HIPAA-safe AI call, text, and intake agents</p><p>Secure reminders, follow-up, and no-show recovery</p><p>Full AI growth engine: SEO, map pack, and 300+ listings</p><p>Dedicated compliance and strategy support</p></div>
+    </article>
+  </div>
+  <div class="partner">
+    <div class="partner__b">
+      <span class="ptag">By Application · Waitlist</span>
+      <h3>Brand <span class="tg">Partnership</span></h3>
+      <p>For a select few brands ready to scale with Ghulam directly: exclusive 1:1 access, a revenue-share model where we win when you win, and a reserved number of partner slots.</p>
+      <ul class="vlist" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><li>Direct 1:1 access to Ghulam</li><li>Revenue-share partnership model</li><li>Custom systems built around your brand</li><li>Priority on every new Bitzsol release</li></ul>
+    </div>
+    <a class="btn btn-neon" href="#contact">Request to Join Waitlist</a>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow eyebrow--neon">Owner Stories</p>
+    <h2>What Owners Say After <span class="tg">Switching To Bitzsol</span></h2>
+    <div class="rating"><span class="stars">★★★★★</span><span><b style="color:var(--fg)">4.9</b> average from local business owners</span></div>
+  </div>
+  <div class="car" data-carousel>
+    <div class="car__track">
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>We were surprised by how fast changes went live. We had tried local SEO before with no traction. With Bitzsol we landed on page one within a month and patient inquiries jumped.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>CareFirst Dental</b><small>Healthcare</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>Communication has been great from day one, and the results speak for themselves. Weekend tables now fill days in advance.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>Karachi Grill House</b><small>Restaurant</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>As a traditional business, AI marketing felt like a big shift. The team guided us every step of the way and made it simple.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/8986040/pexels-photo-8986040.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>City Motors</b><small>Auto Services</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>We needed a website, bookings, online payments, and reviews to all work together. Bitzsol handled every piece.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/29224211/pexels-photo-29224211.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>FitFuel Gym</b><small>Fitness</small></span></figcaption></figure>
+      <figure class="tcard" style="margin:0"><div class="stars">★★★★★</div><blockquote>The AI agent answers every inquiry instantly, even at midnight. Our team only talks to serious buyers now.</blockquote><figcaption class="by"><span class="av"><img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=120" alt="" loading="lazy"></span><span><b>Skyline Realty</b><small>Real Estate</small></span></figcaption></figure>
+    </div>
+    <div class="car__nav"><button type="button" data-dir="prev" aria-label="Previous">‹</button><button type="button" data-dir="next" aria-label="Next">›</button></div>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c">
+    <p class="eyebrow">Questions, Answered</p>
+    <h2>Frequently Asked <span class="tg">Questions</span></h2>
+  </div>
+  <div class="faq">
+    <details><summary>What exactly is this system? Is it just a marketing agency?</summary><p>It is not a traditional agency. It is one connected AI system that handles your visibility, customer communication, and conversion in one place. Instead of paying separate people for SEO, ads, calls, and reviews, you get a single engine that runs all of it and improves over time.</p></details>
+    <details><summary>I don't understand marketing or tech. Can I still use this?</summary><p>Yes. The whole point is that you don't have to. We set everything up, the AI runs the day-to-day, and you get a simple dashboard plus a team that explains results in plain language.</p></details>
+    <details><summary>Is this different from hiring an agency or a freelancer?</summary><p>Very. Agencies and freelancers give you disconnected tasks. We give you one integrated system where your listings, calls, chats, reviews, and ads all talk to each other, so nothing falls through the cracks.</p></details>
+    <details><summary>What kind of results should I expect?</summary><p>Results vary by industry and starting point, but service businesses typically see more qualified leads, faster response times, more reviews, and better local rankings within about 90 days. We track everything so you can see it.</p></details>
+    <details><summary>How long does it take to get set up?</summary><p>Most businesses are live within days, not months. We handle the listings, the AI agents, the website work, and the dashboard setup for you, then optimize from there.</p></details>
+    <details><summary>What do you need from me to get started?</summary><p>Basic business details, access to your existing profiles, and a short onboarding call. From there we take it.</p></details>
+    <details><summary>Does this work for one-location businesses, or only chains?</summary><p>Both. The system scales from a single location to multi-location operations. The engine is the same, the coverage expands with you.</p></details>
+    <details><summary>Do you run ads, or is this just SEO and reviews?</summary><p>Both, when it makes sense. SEO, listings, and reviews build your free visibility. Paid campaigns are layered on with clear attribution so you always know what each dollar returns.</p></details>
+    <details><summary>What happens if I stop working with you? Do I lose everything?</summary><p>Your core assets, your website, listings, and data, remain yours. We build on infrastructure you own.</p></details>
+    <details><summary>How do I know this is working and not just more marketing fluff?</summary><p>Because everything is measured. Calls, leads, rankings, reviews, and ad return all show up in one dashboard. If you can't measure it, it doesn't matter.</p></details>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#plans">See Plans &amp; Pricing</a></div>
+</section>
+</div>
+
+</div>
+<!-- ==================== PAGE: restaurants ==================== -->
+<div class="route" data-route="restaurants" data-title="Restaurant Ordering Without App Fees | Bitzsol" hidden>
+<!-- NOTE: Restaurant names, results and prices are SAMPLE content. Replace before going live. -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="split-hero">
+      <div>
+        <span class="pill">Bitzsol Portals For Restaurants</span>
+        <h1>Stop paying delivery apps up to 30% for customers who <span class="tg">already love you.</span></h1>
+        <p class="lead" style="margin-left:0">Your own online ordering, reservations and a phone that never hits voicemail, marketed on autopilot. Zero commissions. Set up in one call.</p>
+        <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a Demo</a><a class="btn btn-ghost" href="#plan">Get Started</a></div>
+        <p class="small-note" style="text-align:left"><span class="chip-note">Founding pricing: $297/mo of software at $0</span></p>
+      </div>
+      <div class="compare-card glass">
+        <div class="compare-row bad"><span>$40 order on a delivery app</span><b>You keep ~$28</b></div>
+        <div class="compare-row good"><span>Same order on your own site</span><b>You keep $40</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker"><div class="marquee__track"><span>0% commission</span><span>Works with Clover</span><span>Stripe ready</span><span>Tickets print in the kitchen</span><span>No tech skills needed</span><span>Live in days</span><span>0% commission</span><span>Works with Clover</span><span>Stripe ready</span><span>Tickets print in the kitchen</span><span>No tech skills needed</span><span>Live in days</span></div></div>
+</section>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">Why Bitzsol</p><h2>Why restaurants sign with us instead of <span class="tg">another app</span></h2><p>POS companies sell hardware. Delivery apps sell you your own customers. We give you the system and run it with you.</p></div>
+  <div class="grid g3">
+    <div class="fcard glass"><span class="num-badge">01</span><h3>Built around real kitchens</h3><p>Every feature is designed around the problems restaurants face on a busy Friday night.</p></div>
+    <div class="fcard glass"><span class="num-badge">02</span><h3>Zero commissions, every order</h3><p>Delivery apps take 15% to 30% and keep the customer. Here, both stay yours.</p></div>
+    <div class="fcard glass"><span class="num-badge">03</span><h3>We set it up, you run the kitchen</h3><p>One call. We load the menu, connect POS and printers, and run the marketing.</p></div>
+  </div>
+  <figure class="bigquote glass"><blockquote>"When the phone won't stop ringing, the apps take their cut, and the website menu is three months old, owners lose money. We built this system so every order, booking and customer stays with the restaurant."</blockquote><figcaption><b>Ghulam Ali</b> · Founder, Bitzsol</figcaption></figure>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow eyebrow--neon">All In One</p><h2>Everything Your Restaurant Needs. <span class="tg">Nothing You Have To Manage.</span></h2></div>
+  <div class="grid g4">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></span><h3>Online ordering</h3><p>Your menu on your site. 0% commission. Tickets print in the kitchen.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Reservations</h3><p>Book from Google or your site. Text confirmations. Live host board.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>The phone, answered</h3><p>An AI host picks up 24/7, books tables and hands off when a person is needed.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Customers, found</h3><p>Google profile, reviews, listings and ads, pointed at pages you own. Run by us.</p></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#contact">Book a Demo</a></div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">One Screen</p><h2>Orders, Tables, Revenue And <span class="tg">Where Customers Came From</span></h2><p>Ten screens, one timeline. Follow it from the menu to the first booking.</p></div>
+  <div class="car" data-carousel><div class="car__track">
+    <div class="step glass"><span class="num-badge">01</span><h3>Dashboard</h3><p>Orders and revenue by location, covers booked today, and where every order came from.</p></div>
+    <div class="step glass"><span class="num-badge">02</span><h3>Products</h3><p>Your menu imported with photos and prices. Drag to reorder. One switch takes an item offline.</p></div>
+    <div class="step glass"><span class="num-badge">03</span><h3>Categories</h3><p>Sections the way your menu reads. Move a dish and the online menu follows.</p></div>
+    <div class="step glass"><span class="num-badge">04</span><h3>Modifiers</h3><p>Spice level, protein, paid add-ons. The kitchen ticket shows every choice.</p></div>
+    <div class="step glass"><span class="num-badge">05</span><h3>Orders</h3><p>Items, notes, pickup time, payment and location. Reprint or refund from the same screen.</p></div>
+    <div class="step glass"><span class="num-badge">06</span><h3>Reservations</h3><p>The book, a week at a glance. Guests get a text when they book and when you confirm.</p></div>
+    <div class="step glass"><span class="num-badge">07</span><h3>Tables</h3><p>Draw the floor once. The host sees what is seated and what is due.</p></div>
+    <div class="step glass"><span class="num-badge">08</span><h3>Promos</h3><p>Happy hour and specials that apply themselves at checkout. No codes.</p></div>
+    <div class="step glass"><span class="num-badge">09</span><h3>Marketing</h3><p>Every order and booking tagged to the campaign and ad that brought it.</p></div>
+    <div class="step glass"><span class="num-badge">10</span><h3>Locations</h3><p>Each store with its own hours, payment and links. A second location without a second system.</p></div>
+  </div><div class="car__nav"><button type="button" data-dir="prev" aria-label="Previous">‹</button><button type="button" data-dir="next" aria-label="Next">›</button></div></div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow eyebrow--neon">Plug And Play</p><h2>Four Steps From Sign Up <span class="tg">To Growing</span></h2><p>If you can send a text, you can run this. We do every step with you.</p></div>
+  <div class="steps" style="--cols:4">
+    <div class="step glass"><span class="num-badge">01</span><h3>Connect</h3><small>Day 1, on the setup call</small><p>Your menu syncs, cards settle to your account, the kitchen printer prints. Your register does not change.</p></div>
+    <div class="step glass"><span class="num-badge">02</span><h3>We set it up</h3><small>Week 1</small><p>Menu with photos, floor and tables, deals, and the AI host trained on your restaurant, plus Google profile and listings.</p></div>
+    <div class="step glass"><span class="num-badge">03</span><h3>Go live</h3><small>Week 1 to 2</small><p>A test order and booking with you, then the buttons go live on your website, Google and Instagram.</p></div>
+    <div class="step glass"><span class="num-badge">04</span><h3>Growth</h3><small>Month 1 onward</small><p>Reviews compound, rankings climb, and every order is tagged to what brought it.</p></div>
+  </div>
+  <div class="grid g4">
+    <div class="statcard glass"><b class="tg">0%</b><p>Commission on your orders</p></div>
+    <div class="statcard glass"><b class="tg">Minutes</b><p>To connect your POS</p></div>
+    <div class="statcard glass"><b class="tg">24/7</b><p>Phone and texts answered</p></div>
+    <div class="statcard glass"><b class="tg">1 login</b><p>Orders, tables, marketing</p></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">Local Domination, Included</p><h2>Found First When Someone Searches <span class="tg">"Near Me"</span></h2><p>Ordering only pays off if people find you. The same Local Domination system runs for your restaurant.</p></div>
+  <div class="grid g4">
+    <div class="statcard glass"><b class="tg">90 Days</b><p>To rank on page one for local searches</p></div>
+    <div class="statcard glass"><b class="tg">Up to 35%</b><p>More organic search traffic</p></div>
+    <div class="statcard glass"><b class="tg">300+</b><p>Listings kept accurate, Google to ChatGPT</p></div>
+    <div class="statcard glass"><b class="tg">4 to 5x</b><p>Return on ad spend from optimized campaigns</p></div>
+  </div>
+  <div class="grid g3">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h3>Google Business Profile, done for you</h3><p>Posts, photos, menu, and Order and Reserve buttons pointing at your own pages.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><h3>300+ listings, one source of truth</h3><p>Google, Apple, Siri, Alexa, ChatGPT and Grok all get the same hours, address and menu.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><h3>Reviews that keep coming</h3><p>Every completed order and seated table gets a review request. Replies go out in your voice.</p></div>
+  </div>
+</section>
+
+<div class="band-grid" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">Real Restaurants</p><h2>Already Running On <span class="tg">Bitzsol Portals</span></h2></div>
+  <div class="grid g3">
+    <a class="cs__card" href="#case-study-karachi-grill-house"><div class="cover"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">BBQ · Karachi</span><h3>Karachi Grill House</h3><p>600+ online bookings every month, requested and confirmed automatically.</p><span class="cs__link">Read the case study ›</span></div></a>
+    <a class="cs__card" href="#case-studies"><div class="cover"><img src="https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Café · Lahore</span><h3>Lahori Tea House</h3><p>$3,800+ in paid online orders in the first month, zero commission.</p><span class="cs__link">Read the case study ›</span></div></a>
+    <a class="cs__card" href="#case-studies"><div class="cover"><img src="https://images.pexels.com/photos/1878346/pexels-photo-1878346.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Pizzeria · Islamabad</span><h3>Pizza Point</h3><p>Moved off a 15% delivery platform onto its own ordering system.</p><span class="cs__link">Read the case study ›</span></div></a>
+  </div>
+</section>
+</div>
+
+<section id="plan" class="section container pricing">
+  <div class="head"><span class="ppill">One Plan</span><h2>Everything Above, <span class="tg">One Price</span></h2><p>$1,997 to set it up, then $497 a month. Commit to a year and save 40%.</p></div>
+  <div class="billing"><div class="billing__in" role="group" aria-label="Billing period"><button type="button" data-mode="monthly">Monthly</button><button type="button" data-mode="annual" class="on">Annual <span class="save">Save 40%</span></button></div></div>
+  <div class="grid g2" style="max-width:1000px;margin-inline:auto">
+    <article class="plan plan--pop" style="transform:none"><span class="badge">Founding Pricing</span>
+      <h3>Restaurant Pro</h3><p class="blurb">Ordering, reservations, the AI host and the marketing engine. Set up with you, run by us.</p>
+      <div class="price"><b data-m="$497" data-a="$298">$298</b><span>/mo</span></div>
+      <p class="note">Billed annually</p><p class="setup">+ $1,997 one-time setup · Ordering + reservations <s>$297/mo</s> $0</p>
+      <a class="btn btn-neon" href="#contact">Get Started</a>
+      <p class="fhead">Included</p>
+      <div class="feats"><p>Online ordering on your domain, 0% commission</p><p>Reservations with text confirmations and a live host board</p><p>POS or Stripe connected, kitchen ticket printing</p><p>AI host that answers calls and texts 24/7</p><p>Happy hour and specials that apply themselves</p><p>Google profile, reviews, 300+ listings</p><p>Meta and Google ads, tracked to the order</p><p>Website build or refresh, plus a monthly call with our team</p></div>
+    </article>
+    <div class="glass" style="padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px">
+      <h3 style="font-size:26px">See It Before You Decide</h3>
+      <p style="color:var(--muted)">Twenty minutes on a call. We place an order, print a ticket, book a table and answer your questions.</p>
+      <a class="btn btn-primary" href="#contact" style="align-self:flex-start">Book a Demo</a>
+    </div>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">Straight Answers</p><h2>What Owners <span class="tg">Ask First</span></h2></div>
+  <div class="faq">
+    <details><summary>Do I have to change my POS?</summary><p>No. On Clover we connect to what you have. On other systems, payments run through your own Stripe account and a cloud printer puts tickets in the kitchen. Your register stays as it is.</p></details>
+    <details><summary>Is it really 0% commission?</summary><p>Yes. We never take a cut of an order. You pay your normal card processing, the same as at the counter.</p></details>
+    <details><summary>I am not technical. Can I run this?</summary><p>That is the point. We set it up with you on a call, build the menu, and day to day it runs on its own.</p></details>
+    <details><summary>What does "included" mean?</summary><p>Ordering and reservations normally run $297 a month. Right now they are part of Restaurant Pro at no extra charge. It is founding pricing and will not run forever.</p></details>
+    <details><summary>How fast can we be live?</summary><p>Ordering and reservations are usually live within days of the setup call. Listings, reviews and ads build from there.</p></details>
+    <details><summary>What about delivery?</summary><p>Pickup runs through your own page at 0%. Keep the delivery partners you use; their links sit inside your ordering page.</p></details>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <p class="eyebrow eyebrow--neon" style="position:relative">Twenty Minutes</p>
+    <h2 style="margin-top:14px">See It Run On <span class="tg">Your Menu</span></h2>
+    <p>Bring your menu and your POS questions. We will show you exactly what your setup looks like.</p>
+    <div class="cta-row" style="position:relative"><a class="btn btn-primary" href="#contact">Book a Demo</a><a class="btn btn-ghost" href="#plan">Get Started</a></div>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: free-course ==================== -->
+<div class="route" data-route="free-course" data-title="Free 5-Day Challenge | Bitzsol" hidden>
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <span class="pill">Free 5-Day Challenge</span>
+    <h1>5 Days To Cut The Noise And <span class="tg">Find What's Next</span></h1>
+    <p class="lead">Move your body. Quiet your mind. Walk away with a 90-day plan to start the thing you've been putting off.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#login">Try The Free 5-Day Challenge</a></div>
+    <p class="small-note">Free · No card required · Self-paced · Lifetime access</p>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">For People Who Haven't Found It Yet</p><h2>If You're Stuck Between Knowing You Want More And <span class="tg">Not Knowing What "More" Is</span></h2><p>This is the challenge for you.</p></div>
+  <div class="grid g4">
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>You feel stuck</h3><p>You know you want more, but "more what" is the question you can't answer yet.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="m21 21-4.3-4.3"/></svg></span><h3>You're tired of fluff</h3><p>You don't need another podcast or self-help book. You need an actual process.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 11-12h-8l1-8z"/></svg></span><h3>You're ready to do the work</h3><p>Not buy another course. Not bookmark another video. Actually sit down and do the reps.</p></div>
+    <div class="fcard glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>You want clarity, not hype</h3><p>No fake urgency. No upsells. Just 5 days of real work that gives you a real plan.</p></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow eyebrow--neon">Breaking Down The Challenge</p><h2>5 Days. Real Work. <span class="tg">Lasting Clarity.</span></h2><p>Each day takes roughly 30 minutes. Watch the lesson, do the exercise, and move on with your day.</p></div>
+  <div class="steps" style="--cols:5">
+    <div class="step glass"><span class="num-badge">DAY 01</span><h3>Set Your Intention</h3><p>Craft a mission statement that guides your journey, plus a breathing exercise and a gratitude list.</p></div>
+    <div class="step glass"><span class="num-badge">DAY 02</span><h3>Create Your Vision</h3><p>Build a vision board for your goals and start working through the limiting beliefs holding you back.</p></div>
+    <div class="step glass"><span class="num-badge">DAY 03</span><h3>Find Your "Why"</h3><p>Uncover your core driving factor and close the day with a focused meditation practice.</p></div>
+    <div class="step glass"><span class="num-badge">DAY 04</span><h3>Explore Side Hustles</h3><p>Brainstorm side hustle ideas with the help of AI, based on your why and vision.</p></div>
+    <div class="step glass"><span class="num-badge">DAY 05</span><h3>Craft Your 90-Day Gameplan</h3><p>Turn one idea into a complete 90-day action plan you can start the next morning.</p></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#login">Try The Free 5-Day Challenge</a></div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="story">
+    <div class="story__photo"><img src="assets/images/ghulam-ali.png" alt="Ghulam Ali, your coach"></div>
+    <div>
+      <p class="eyebrow">From Your Coach</p>
+      <h2 style="margin-top:14px;font-size:clamp(28px,3.6vw,42px)">Hi, I'm <span class="tg">Ghulam.</span></h2>
+      <p>I built this challenge because I know what it feels like to want more and not know where to start.</p>
+      <p>The 5 days inside are the exact reps that help people move forward: mission statement, vision, why, side hustles, and a 90-day plan. It is the playbook I wish someone had handed me earlier.</p>
+      <p>No fluff. No upsells. Just 5 days of clear, repeatable work.</p>
+      <div class="sig"><div><b>Ghulam Ali</b><small>Founder · Bitzsol</small></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">Common Questions</p><h2>Answers Before <span class="tg">You Start</span></h2></div>
+  <div class="faq">
+    <details><summary>Is it really free?</summary><p>Yes. The full 5-day challenge is free. No card required. You get every day, every exercise, and lifetime access.</p></details>
+    <details><summary>How long does it actually take?</summary><p>About 30 minutes a day. Some days run longer if you go deep on the exercises. You move at your own pace.</p></details>
+    <details><summary>What if I miss a day?</summary><p>Pick back up where you left off. The challenge is self-paced, not live.</p></details>
+    <details><summary>Do I need anything before I start?</summary><p>A notebook, a pen, and 30 minutes of uninterrupted time. That is it.</p></details>
+    <details><summary>Will this give me a side hustle idea?</summary><p>Day 4 is dedicated to brainstorming side hustle ideas with the help of AI. Day 5 turns one of them into a 90-day plan.</p></details>
+    <details><summary>Why are you giving this away for free?</summary><p>Because clarity should not be locked behind a paywall. If you do the work and want help going further, we are here. If not, you keep what you built.</p></details>
+  </div>
+</section>
+
+<section class="section container" style="padding-top:0">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <p class="eyebrow eyebrow--neon" style="position:relative">Ready To Find What's Next?</p>
+    <h2 style="margin-top:14px">5 Days From Now, You Can Have <span class="tg">A Clear Plan.</span></h2>
+    <p>Or be right where you are. The challenge is free. The work is yours.</p>
+    <a class="btn btn-primary" href="#login">Try The Free 5-Day Challenge</a>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: spark-notes ==================== -->
+<div class="route" data-route="spark-notes" data-title="Spark Notes: AI, Websites and Growth | Bitzsol" hidden>
+<!-- NOTE: Post titles are SAMPLE content. Link each card to a real article when it is published. -->
+<section class="phero" style="padding-bottom:40px">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <span class="pill">Spark Notes</span>
+    <h1>Insights on <span class="tg">AI, Websites and Growth</span></h1>
+    <p class="lead">Articles and videos from the Bitzsol team on building brands, automating your business, and getting found online.</p>
+  </div>
+</section>
+
+<section class="container">
+  <p class="eyebrow">Featured Article</p>
+  <a class="featured-post" href="#">
+    <div class="thumb"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div>
+    <div class="body">
+      <div class="meta"><span>Case Story</span><span>8 min read</span></div>
+      <h2>How a Two-Location Restaurant Filled Its Reservation Book With Local SEO and AI</h2>
+      <p style="color:var(--muted)">The exact system we built for Karachi Grill House, from Google Business Profile to an AI booking assistant.</p>
+      <span class="btn btn-primary" style="align-self:flex-start">View Post</span>
+    </div>
+  </a>
+</section>
+
+<section class="section container">
+  <div class="sec-row"><h2>Latest <span class="tg">Videos</span></h2><a class="btn btn-ghost" href="#">View All</a></div>
+  <div class="grid g3" style="margin-top:32px">
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/8518623/pexels-photo-8518623.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How to Build a Winning Team as an Entrepreneur</h3><div class="meta"><span>Bitzsol Team</span><span>Nov 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/8117901/pexels-photo-8117901.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>5 Things I Wish I Knew When I Started My Business</h3><div class="meta"><span>Ghulam Ali</span><span>Oct 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/5717784/pexels-photo-5717784.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>Why Your 9 to 5 Can Be the Perfect Start to Your Own Business</h3><div class="meta"><span>Bitzsol Team</span><span>Sep 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/3931447/pexels-photo-3931447.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>5 Business Ideas You Can Start Right Now</h3><div class="meta"><span>Ghulam Ali</span><span>Aug 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/9040539/pexels-photo-9040539.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>Master Your Brand: 5 Steps to Attract Clients and Boost Sales</h3><div class="meta"><span>Bitzsol Team</span><span>Jul 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/34804005/pexels-photo-34804005.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>AI-Powered Tools to Scale Your Business Fast</h3><div class="meta"><span>Ghulam Ali</span><span>Jun 2026</span></div></div></a>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="sec-row"><h2>Latest <span class="tg">Publications</span></h2><a class="btn btn-ghost" href="#">View All</a></div>
+  <div class="grid g3" style="margin-top:32px">
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How Custom Website Design Supports Better SEO</h3><div class="meta"><span>Bitzsol Team</span><span>Nov 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/7738879/pexels-photo-7738879.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How Local SEO Services Help Businesses Get Found</h3><div class="meta"><span>Bitzsol Team</span><span>Nov 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>Business Automation Services: A Beginner's Guide</h3><div class="meta"><span>Bitzsol Team</span><span>Oct 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/19737928/pexels-photo-19737928.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How Restaurants Can Cut Delivery App Fees With Their Own Ordering</h3><div class="meta"><span>Bitzsol Team</span><span>Oct 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/4144975/pexels-photo-4144975.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>What Makes a Personal Brand Website Stand Out</h3><div class="meta"><span>Bitzsol Team</span><span>Sep 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/12969403/pexels-photo-12969403.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How Marketing Automation Grows Revenue Faster</h3><div class="meta"><span>Bitzsol Team</span><span>Sep 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/5717784/pexels-photo-5717784.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How to Start an Email Marketing Business</h3><div class="meta"><span>Bitzsol Team</span><span>Aug 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/7709268/pexels-photo-7709268.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How AI Call Agents Stop Missed Leads</h3><div class="meta"><span>Bitzsol Team</span><span>Aug 2026</span></div></div></a>
+    <a class="post" href="#"><div class="thumb"><img src="https://images.pexels.com/photos/6627424/pexels-photo-6627424.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy"></div><div class="body"><h3>How Clinics Use Local SEO to Book More Patients</h3><div class="meta"><span>Bitzsol Team</span><span>Jul 2026</span></div></div></a>
+  </div>
+</section>
+</div>
+
+</div>
+<!-- ==================== PAGE: case-studies ==================== -->
+<div class="route" data-route="case-studies" data-title="Case Studies | Bitzsol" hidden>
+<!-- NOTE: All clients and results on this page are SAMPLE content. Replace before going live. -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <span class="pill">Case Studies</span>
+    <h1>Real Brands. Real Systems. <span class="tg">Real Results.</span></h1>
+    <p class="lead">From local businesses to artists and creators, these are the brands we have modernized with Bitzsol Portals: websites, automation, SEO, paid ads, and AI systems that compound revenue.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a Demo</a></div>
+    <div class="chips"><a href="#cs-local">Local Business</a><a href="#cs-restaurants">Restaurants</a><a href="#cs-brands">Personal Brands</a><a href="#cs-artists">Artists</a></div>
+  </div>
+</section>
+
+<section id="cs-local" class="section container">
+  <div class="head"><p class="eyebrow">Local Business</p><h2>Brick And Mortar, <span class="tg">Built To Dominate.</span></h2></div>
+  <div class="cs">
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/6812570/pexels-photo-6812570.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Healthcare</span><h3>CareFirst Dental</h3><p>A new website, Google Ads, and automated follow-up filled the calendar for a three-clinic dental practice.</p><div class="metric"><div><span class="k">New Patients</span><b>45+/mo</b></div><div><span class="k">Cost / Lead</span><b>-38%</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/5490970/pexels-photo-5490970.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">E-Commerce &amp; Retail</span><h3>Noor Apparel</h3><p>A fashion label scaled online sales with a conversion-focused store, Meta ads, and email automation.</p><div class="metric"><div><span class="k">Monthly Revenue</span><b>$85K+</b></div><div><span class="k">Ad Spend</span><b>3.4X ROAS</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/8134821/pexels-photo-8134821.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Real Estate</span><h3>Skyline Realty</h3><p>AI chat and calling agents answer every property inquiry in seconds and book viewings around the clock.</p><div class="metric"><div><span class="k">Qualified Leads</span><b>220+/mo</b></div><div><span class="k">Response Time</span><b>&lt;1 min</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/29224211/pexels-photo-29224211.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Fitness</span><h3>FitFuel Gym</h3><p>Revenue doubled after launching a new website with class booking, memberships, and automated reviews.</p><div class="metric"><div><span class="k">Revenue Growth</span><b>2X</b></div><div><span class="k">Booking</span><b>24/7</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section id="cs-restaurants" class="section container">
+  <div class="head"><p class="eyebrow eyebrow--neon">Restaurants</p><h2>Full Tables, <span class="tg">Zero Commission.</span></h2></div>
+  <div class="grid g3">
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/33691793/pexels-photo-33691793.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">BBQ Restaurant</span><h3>Karachi Grill House</h3><p>From walk-ins only to a full online reservation book with AI booking and review requests.</p><div class="metric"><div><span class="k">Monthly Bookings</span><b>600+</b></div><div><span class="k">Google Ranking</span><b>#1</b></div></div><a class="cs__link" href="#case-study-karachi-grill-house">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/5946623/pexels-photo-5946623.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Café</span><h3>Lahori Tea House</h3><p>Went from no website to commission-free online ordering, reservations and an AI phone assistant.</p><div class="metric"><div><span class="k">First Month Orders</span><b>$3,800+</b></div><div><span class="k">Reservations</span><b>40+</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+    <article class="cs__card"><div class="cover"><img src="https://images.pexels.com/photos/1878346/pexels-photo-1878346.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="" loading="lazy"></div><div class="cs__body"><span class="tag">Pizzeria</span><h3>Pizza Point</h3><p>Moved off a delivery platform onto its own ordering system with live tracking and kitchen printing.</p><div class="metric"><div><span class="k">Commission</span><b>15%→0%</b></div><div><span class="k">Menu Items</span><b>120+</b></div></div><a class="cs__link" href="#">See full case study →</a></div></article>
+  </div>
+</section>
+</div>
+
+<section id="cs-brands" class="section container">
+  <div class="head"><p class="eyebrow">Personal Brands &amp; Coaching</p><h2>From Passion To <span class="tg">A Real Business.</span></h2><p>Experts and everyday creators who used our systems to turn what they love into profit.</p></div>
+  <div class="work">
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"></span><h3>Ayesha Khan<span class="role">Fitness Coach</span></h3><p>Turned a free workout guide into a paid online coaching program.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$42,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="" loading="lazy"></span><h3>Bilal Ahmed<span class="role">Business Coach</span></h3><p>Built a high-ticket mentorship offer with automated booking.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$68,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" loading="lazy"></span><h3>Usman Tariq<span class="role">Football Trainer</span></h3><p>Filled weekend camps with a booking site and SMS reminders.</p><div class="metric"><div><span class="k">Started from Zero</span><s>$0</s></div><div><span class="k">Now &amp; Growing</span><b>$25,000+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/52.jpg" alt="" loading="lazy"></span><h3>Dr. Fatima Noor<span class="role">Doctor</span></h3><p>Built a personal brand and consult booking funnel alongside her practice.</p><div class="metric"><div><span class="k">Leads</span><b>30+/mo</b></div><div><span class="k">Now &amp; Growing</span><b>$12,000+</b></div></div></article>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section id="cs-artists" class="section container">
+  <div class="head"><p class="eyebrow eyebrow--neon">Artists</p><h2>Turning Fans Into <span class="tg">Owned Audiences.</span></h2></div>
+  <div class="work" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="" loading="lazy"></span><h3>Sara Malik<span class="role">Digital Artist</span></h3><p>Turned Instagram followers into a print shop and commission list.</p><div class="metric"><div><span class="k">Fans Captured</span><b>9,500+</b></div><div><span class="k">Earned</span><b>$18K+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" loading="lazy"></span><h3>Ali Raza<span class="role">Music Producer</span></h3><p>Automated fan capture and beat sales from one link in bio.</p><div class="metric"><div><span class="k">Fans Captured</span><b>12K+</b></div><div><span class="k">Beat Sales</span><b>300+</b></div></div></article>
+    <article class="wcard"><span class="avatar"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy"></span><h3>Zara Rehman<span class="role">Singer</span></h3><p>Built the backend for long-term monetization of a growing fanbase.</p><div class="metric"><div><span class="k">Fans</span><b>8,000+</b></div><div><span class="k">Leads</span><b>250+</b></div></div></article>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <p class="eyebrow eyebrow--neon" style="position:relative">Your Brand Is Next</p>
+    <h2 style="margin-top:14px">Scale Your Brand <span class="tg">With Bitzsol Portals.</span></h2>
+    <p>Book your modernization call and see how the same systems behind these brands can compound your revenue.</p>
+    <div class="cta-row" style="position:relative"><a class="btn btn-primary" href="#contact">Book Your Modernization Call</a></div>
+    <p class="small-note" style="position:relative"><a href="#contact">Have a question? Contact us</a></p>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: case-study-karachi-grill-house ==================== -->
+<div class="route" data-route="case-study-karachi-grill-house" data-title="Karachi Grill House Case Study | Bitzsol" hidden>
+<!-- NOTE: This case study is SAMPLE content to show the layout. Replace with a real client story before going live. -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in">
+    <a class="back" href="#case-studies">← All case studies</a>
+    <p class="kicker">BBQ Restaurant · Karachi, Pakistan</p>
+    <h1>Karachi Grill House <span class="tg">x Bitzsol</span></h1>
+    <p class="lead">Two locations. One booking engine. We built the system that turned Google searches into reservations, reservations into reviews, and walk-in traffic into a full weekend book.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#contact">Book a Demo</a></div>
+    <div class="herostat glass"><b class="tg">600+</b><small>Online bookings every month across both locations</small></div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="facts glass">
+    <div><small>Industry</small><b>BBQ Restaurant</b></div>
+    <div><small>Locations</small><b>Clifton &amp; DHA, Karachi</b></div>
+    <div><small>Website</small><b>karachigrillhouse.com</b></div>
+    <div><small>Key Services</small><b>Website, Local SEO, AI Booking, Reviews, Meta Ads</b></div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="grid g2" style="margin-top:0;gap:56px">
+    <div class="prose-block"><p class="eyebrow">The Challenge</p><h2 style="margin-top:14px;font-size:clamp(26px,3vw,36px)">Great food, <span class="tg">hard to find online.</span></h2><p>The restaurant had loyal regulars but almost no online presence. Bookings came by phone, calls went unanswered during rush hours, and the Google profile had outdated hours and few reviews.</p></div>
+    <div class="prose-block"><p class="eyebrow eyebrow--neon">The Solution</p><h2 style="margin-top:14px;font-size:clamp(26px,3vw,36px)">One connected <span class="tg">booking engine.</span></h2><p>We launched a fast website with online reservations, rebuilt both Google Business Profiles, set up an AI phone and chat assistant to take bookings 24/7, and automated review requests after every visit.</p></div>
+  </div>
+</section>
+
+<div class="band-soft" style="position:relative">
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow">The Results</p><h2>Revenue that <span class="tg">compounds.</span></h2></div>
+  <div class="grid g3">
+    <div class="statcard glass"><b class="tg">600+</b><p>Online bookings per month<br><small>Both locations</small></p></div>
+    <div class="statcard glass"><b class="tg">#1</b><p>Google Maps ranking<br><small>"BBQ near me" in Clifton</small></p></div>
+    <div class="statcard glass"><b class="tg">450+</b><p>New Google reviews<br><small>4.7★ average</small></p></div>
+    <div class="statcard glass"><b class="tg">0</b><p>Missed booking calls<br><small>AI assistant answers 24/7</small></p></div>
+    <div class="statcard glass"><b class="tg">3.1X</b><p>Meta ads ROAS<br><small>Weekend deal campaigns</small></p></div>
+    <div class="statcard glass"><b class="tg">35%</b><p>More weekend covers<br><small>vs. before launch</small></p></div>
+  </div>
+  <div class="callout"><a class="btn btn-primary" href="#contact">Book a Demo</a></div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="head head--c"><p class="eyebrow eyebrow--neon">Strategy Deep-Dive</p><h2>How the system <span class="tg">actually works.</span></h2></div>
+  <div class="grid g2">
+    <div class="deep glass"><span class="num-badge">01 / SEO &amp; LISTINGS</span><h3>Found first on every map</h3><ul><li>Both Google Business Profiles rebuilt with menus, photos and booking buttons</li><li>Listings synced across Google, Apple Maps and major directories</li><li>Weekly Google posts for deals and events</li></ul></div>
+    <div class="deep glass"><span class="num-badge">02 / PAID ADS</span><h3>Ads that fill weekend tables</h3><ul><li>Meta campaigns for weekend deals and family packages</li><li>Every booking tracked back to the ad that brought it</li><li>Fresh creative each week</li></ul></div>
+    <div class="deep glass"><span class="num-badge">03 / BOOKINGS &amp; REVIEWS</span><h3>Guests into regulars</h3><ul><li>Online reservations with SMS confirmations and reminders</li><li>Automatic review request after every visit</li><li>Replies to reviews in the restaurant's voice</li></ul></div>
+    <div class="deep glass"><span class="num-badge">04 / AI &amp; SYSTEMS</span><h3>The operational backbone</h3><ul><li>AI phone and chat assistant taking bookings 24/7</li><li>One dashboard for bookings, reviews and ad results</li><li>Monthly strategy call with the owners</li></ul></div>
+  </div>
+</section>
+
+<div class="band-deep" style="position:relative">
+<section class="section container">
+  <div class="grid g2" style="margin-top:0">
+    <div class="glass" style="padding:32px"><p class="eyebrow">Key Highlights</p><h3 style="margin:12px 0 18px;font-size:22px">What stands out.</h3><ul class="vlist"><li>600+ monthly online bookings across two locations</li><li>#1 on Google Maps for the main local search</li><li>450+ new reviews at a 4.7★ average</li><li>Zero missed booking calls since launch</li></ul></div>
+    <div class="glass" style="padding:32px"><p class="eyebrow eyebrow--neon">Challenges &amp; Considerations</p><h3 style="margin:12px 0 18px;font-size:22px">The realities we manage.</h3><ul class="xlist"><li>Rush-hour call volume that staff could not answer</li><li>Seasonal dips during Ramadan that need special campaigns</li><li>Two locations with different hours and menus</li></ul></div>
+  </div>
+</section>
+</div>
+
+<section class="section container">
+  <div class="fcta">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <p class="eyebrow eyebrow--neon" style="position:relative">Your Brand Is Next</p>
+    <h2 style="margin-top:14px">Scale Your Brand <span class="tg">With Bitzsol Portals.</span></h2>
+    <p>Book your modernization call and see how the system behind Karachi Grill House can compound revenue for your brand.</p>
+    <a class="btn btn-primary" href="#contact">Book a Demo</a>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: contact ==================== -->
+<div class="route" data-route="contact" data-title="Contact Bitzsol" hidden>
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="pill">Contact</span>
+        <h1 style="font-size:clamp(40px,5.4vw,68px)">Let's <span class="tg">talk.</span></h1>
+        <p class="lead" style="margin-left:0">Questions, partnerships, or ready to see the system? Send us a note and we'll get back to you within one business day.</p>
+        <div class="contact-list">
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Email</small><b>hello@bitzsol.com</b></span></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><span><small>Website</small><b>www.bitzsol.com</b></span></div>
+          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><small>Response time</small><b>Within one business day</b></span></div>
+        </div>
+      </div>
+      <form class="form glass" data-demo>
+        <h2 style="font-size:24px">Book a Demo</h2>
+        <div class="row2">
+          <label for="c-name">Full name<input id="c-name" name="name" type="text" autocomplete="name" required></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label for="c-phone">Phone<input id="c-phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label for="c-biz">Business name<input id="c-biz" name="business" type="text" autocomplete="organization"></label>
+        </div>
+        <label for="c-topic">What do you need?<select id="c-topic" name="topic"><option>Website</option><option>Local Domination / SEO</option><option>AI Automation</option><option>Restaurant ordering</option><option>Personal brand / Community</option><option>Something else</option></select></label>
+        <label for="c-msg">Message<textarea id="c-msg" name="message" placeholder="Tell us a little about your business and goals"></textarea></label>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <p class="form__msg" hidden>Preview only: this form is not connected yet. Connect it to your GHL form to start receiving messages.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: login ==================== -->
+<div class="route" data-route="login" data-title="Portal Login | Bitzsol" hidden>
+<!-- Portal login UI. Supabase Auth will be wired to this form later (form id="loginForm", inputs id="l-email" and "l-pass"). -->
+<section class="phero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="auth">
+      <form class="form glass" id="loginForm" data-demo>
+        <div style="text-align:center">
+          <span class="pill">Portal Login</span>
+          <h1 style="font-size:32px;margin-top:18px">Welcome back</h1>
+          <p style="color:var(--muted);margin-top:8px">Sign in to your Bitzsol portal.</p>
+        </div>
+        <label for="l-email">Email<input id="l-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="l-pass">Password<input id="l-pass" name="password" type="password" autocomplete="current-password" required></label>
+        <div style="display:flex;justify-content:space-between;font-size:14px"><label for="l-remember" style="display:flex;gap:8px;align-items:center;font-weight:500"><input id="l-remember" type="checkbox" style="width:auto"> Remember me</label><a href="#" style="color:var(--purple-l)">Forgot password?</a></div>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+        <p class="form__msg" hidden>Login is not connected yet. Supabase authentication will be added here.</p>
+        <p class="muted-link">New to Bitzsol? <a href="#contact">Start free for 30 days</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: privacy-policy ==================== -->
+<div class="route" data-route="privacy-policy" data-title="Privacy Policy | Bitzsol" hidden>
+<section class="phero" style="padding-bottom:40px">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in"><span class="pill">Legal</span><h1>Privacy <span class="tg">Policy</span></h1></div>
+</section>
+<section class="section container" style="padding-top:20px">
+  <div class="legal">
+    <p class="updated">Last updated: December 1, 2026</p>
+    <p>This Privacy Policy explains how Bitzsol ("we", "us", "our") collects, uses, and protects information when you visit www.bitzsol.com or use our services.</p>
+    <h2>1. Information we collect</h2>
+    <ul><li>Information you give us, such as your name, email, phone number, business name, and messages sent through our forms.</li><li>Account information when you sign in to the Bitzsol portal.</li><li>Usage data such as pages visited, device type, browser, and approximate location, collected through cookies and analytics tools.</li></ul>
+    <h2>2. How we use your information</h2>
+    <ul><li>To respond to your questions and book demos.</li><li>To provide, run, and improve our services and portal.</li><li>To send updates, offers, and messages you have agreed to receive. You can opt out at any time.</li><li>To keep our website and services secure.</li></ul>
+    <h2>3. SMS and email messages</h2>
+    <p>If you give us your phone number or email, we may contact you about your request. Message and data rates may apply. Reply STOP to opt out of SMS or use the unsubscribe link in any email. We do not sell or share your mobile number with third parties for their marketing.</p>
+    <h2>4. Sharing your information</h2>
+    <p>We share information only with service providers that help us run our business (for example hosting, CRM, payment, and analytics providers), when required by law, or with your permission. We do not sell your personal information.</p>
+    <h2>5. Cookies</h2>
+    <p>We use cookies to remember your preferences (such as light or dark mode) and to understand how the site is used. You can turn cookies off in your browser settings.</p>
+    <h2>6. Data security and retention</h2>
+    <p>We use reasonable safeguards to protect your information and keep it only as long as needed for the purposes above or as required by law.</p>
+    <h2>7. Your rights</h2>
+    <p>You can ask us to access, correct, or delete your personal information by emailing hello@bitzsol.com.</p>
+    <h2>8. Changes to this policy</h2>
+    <p>We may update this policy from time to time. The date at the top shows when it was last changed.</p>
+    <h2>9. Contact</h2>
+    <p>Questions about this policy? Email hello@bitzsol.com.</p>
+    <p class="legal-note">Template text. Please have it reviewed for your business and country before publishing.</p>
+  </div>
+</section>
+
+</div>
+<!-- ==================== PAGE: terms-and-conditions ==================== -->
+<div class="route" data-route="terms-and-conditions" data-title="Terms and Conditions | Bitzsol" hidden>
+<section class="phero" style="padding-bottom:40px">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container phero__in"><span class="pill">Legal</span><h1>Terms &amp; <span class="tg">Conditions</span></h1></div>
+</section>
+<section class="section container" style="padding-top:20px">
+  <div class="legal">
+    <p class="updated">Last updated: December 1, 2026</p>
+    <p>These Terms and Conditions apply to your use of www.bitzsol.com and the services provided by Bitzsol. By using the site or our services, you agree to these terms.</p>
+    <h2>1. Services</h2>
+    <p>Bitzsol provides websites, branding, automation, marketing, and software services. The exact scope, price, and timeline of any service are set out in your plan or written agreement.</p>
+    <h2>2. Accounts</h2>
+    <p>You are responsible for keeping your portal login details safe and for all activity under your account.</p>
+    <h2>3. Payments</h2>
+    <ul><li>Fees are billed monthly or annually as shown in your plan. Setup fees are one-time and non-refundable once work has started.</li><li>Late or failed payments may lead to paused services.</li><li>You can cancel according to the notice period in your plan.</li></ul>
+    <h2>4. Your content</h2>
+    <p>You keep ownership of the content, logos, and data you give us. You allow us to use them only to provide the services.</p>
+    <h2>5. Results</h2>
+    <p>Marketing results depend on many factors outside our control. Examples and case studies show past results and are not a promise of future results.</p>
+    <h2>6. Acceptable use</h2>
+    <p>You agree not to use our services for anything illegal, harmful, or misleading, or to send messages to people who have not agreed to receive them.</p>
+    <h2>7. Limitation of liability</h2>
+    <p>To the extent allowed by law, Bitzsol is not liable for indirect or consequential losses. Our total liability is limited to the fees you paid in the three months before the claim.</p>
+    <h2>8. Changes</h2>
+    <p>We may update these terms. Continued use of the site or services after a change means you accept the new terms.</p>
+    <h2>9. Contact</h2>
+    <p>Questions about these terms? Email hello@bitzsol.com.</p>
+    <p class="legal-note">Template text. Please have it reviewed for your business and country before publishing.</p>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ftr"><div class="container">
+  <div class="ftr__grid">
+    <div>
+      <a class="ftr__logo" href="#home"><img src="assets/images/bitzsol-logo.png" alt="Bitzsol home"></a>
+      <p class="ftr__tag">Build brands that scale. Systems that work. AI-driven websites, automation, and growth infrastructure for creators and local businesses.</p>
+      <a class="btn btn-neon" href="#community">Start Free</a>
+    </div>
+    <div><h4>Solutions</h4><ul><li><a href="#local-domination">Local Domination</a></li><li><a href="#paths">Personal Brand</a></li><li><a href="#paths">Sports Coaches</a></li><li><a href="#paths">Artists</a></li><li><a href="#restaurants">Restaurants</a></li></ul></div>
+    <div><h4>Explore</h4><ul><li><a href="#community">Community</a></li><li><a href="#free-course">Free Course</a></li><li><a href="#spark-notes">Spark Notes</a></li><li><a href="#case-studies">Case Studies</a></li></ul></div>
+    <div><h4>Account</h4><ul><li><a href="#login">Portal Login</a></li><li><a href="#contact">Get Support</a></li><li><a href="#contact">Refer a Friend</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="ftr__bot"><span>© <span data-year>2026</span> Bitzsol. All rights reserved.</span><div><a href="#privacy-policy">Privacy Policy</a><a href="#terms-and-conditions">Terms &amp; Conditions</a></div></div>
+</div></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
