@@ -1,17 +1,51 @@
 /* Bitzsol site scripts: theme switch, menu, dropdown, pricing toggle, carousels, page router */
 /* Bitzsol site scripts (shared by every page) */
-/* Splash screen: hide after the page has loaded (and at least ~1.6s so the animation finishes) */
+/* Splash screen: animated intro, then reveal */
 (function () {
   var splash = document.getElementById('splash');
   if (!splash) return;
   var start = Date.now();
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function removeSplash() {
+    splash.classList.add('is-done');
+    setTimeout(function () { if (splash && splash.parentNode) splash.remove(); }, 900);
+  }
+
   function hide() {
-    var wait = Math.max(0, 1600 - (Date.now() - start));
+    var wait = Math.max(0, 1700 - (Date.now() - start));
     setTimeout(function () {
-      splash.classList.add('is-done');
-      setTimeout(function () { splash.remove(); }, 700);
+      if (reduce || !window.gsap) { removeSplash(); return; }
+      var gsap = window.gsap;
+      var tl = gsap.timeline({ defaults: { ease: 'power3.inOut' }, onComplete: removeSplash });
+      tl.to('.splash__bar', { opacity: 0, y: 10, duration: 0.25 }, 0)
+        .to('.splash__logo', { y: -24, opacity: 0, duration: 0.45 }, 0.05)
+        .to('.splash__bulb', { scale: 1.08, filter: 'drop-shadow(0 0 28px rgba(127,58,237,.95)) drop-shadow(0 0 70px rgba(213,255,39,.35))', duration: 0.35, yoyo: true, repeat: 1 }, 0.15)
+        .to('.splash__bulb', { y: -30, opacity: 0, scale: 0.92, duration: 0.45 }, 0.55)
+        .to('.splash__in', { scale: 0.96, opacity: 0, duration: 0.45 }, 0.55)
+        .to('#splash', { yPercent: -100, duration: 0.85, ease: 'expo.inOut' }, 0.62);
     }, wait);
   }
+
+  function intro() {
+    if (reduce || !window.gsap) return;
+    var gsap = window.gsap;
+    var ring = splash.querySelector('.splash__ring');
+    var len = 260;
+    try { len = ring.getTotalLength(); } catch (e) {}
+    gsap.set(ring, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.set('.splash__logo', { y: 18, opacity: 0 });
+    gsap.set('.splash__bar i', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('.splash__bulb', { opacity: 0, scale: 0.85 });
+
+    var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    tl.to('.splash__bulb', { opacity: 1, scale: 1, duration: 0.5 }, 0)
+      .to(ring, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 0.05)
+      .to('.splash__logo', { y: 0, opacity: 1, duration: 0.55 }, 0.85)
+      .to('.splash__bar i', { scaleX: 1, duration: 1.2, ease: 'power1.inOut' }, 0.2);
+  }
+
+  intro();
   if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide);
 })();
 
