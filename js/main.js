@@ -164,7 +164,14 @@
 
 /* ---------- One-file router: shows the page that matches the #hash ---------- */
 (function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   var routes = document.querySelectorAll('[data-route]');
+  function scrollTopNow() {
+    if (window.__lenis) { try { window.__lenis.scrollTo(0, { immediate: true, force: true }); } catch (e) {} }
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
   function show() {
     var h = decodeURIComponent(location.hash.slice(1)) || 'home';
     var page = document.querySelector('[data-route="' + h + '"]');
@@ -182,8 +189,16 @@
     });
     var hdr = document.querySelector('.hdr');
     if (hdr) { hdr.classList.remove('is-open'); }
-    if (target) { setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
-    else { window.scrollTo(0, 0); }
+    if (target) {
+      setTimeout(function () {
+        if (window.__lenis) { try { window.__lenis.scrollTo(target, { offset: -96 }); return; } catch (e) {} }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 30);
+    } else {
+      scrollTopNow();
+      requestAnimationFrame(scrollTopNow);
+      setTimeout(scrollTopNow, 60);
+    }
   }
   window.addEventListener('hashchange', show);
   show();
@@ -204,6 +219,7 @@
   var lenis;
   if (window.Lenis) {
     lenis = new window.Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.95 });
+    window.__lenis = lenis;
     lenis.on('scroll', function () { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -331,5 +347,5 @@
   }
 
   window.addEventListener('load', function () { run(); });
-  window.addEventListener('hashchange', function () { setTimeout(function () { if (lenis) lenis.scrollTo(0, { immediate: true }); run(); }, 50); });
+  window.addEventListener('hashchange', function () { setTimeout(function () { if (lenis) lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); run(); }, 50); });
 })();
