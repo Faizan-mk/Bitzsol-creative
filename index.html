@@ -611,7 +611,11 @@ html[data-theme="light"] .hdr__nav a.is-current{color:var(--purple)}
 .form{display:grid;gap:16px;padding:34px;text-align:left}
 .form label{display:grid;gap:8px;font-size:14px;font-weight:600}
 .form input,.form textarea,.form select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:400 15px var(--font)}
+.form select option{background:#14121a;color:#f1f2f2}
+html[data-theme="light"] .form select option{background:#fff;color:#111}
 .form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--purple-l);box-shadow:0 0 0 3px rgba(127,58,237,.25)}
+.form select{color-scheme:dark}
+html[data-theme="light"] .form select{color-scheme:light}
 .form textarea{min-height:140px;resize:vertical}
 .form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form .btn{width:100%}
