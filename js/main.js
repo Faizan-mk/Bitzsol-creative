@@ -1,5 +1,20 @@
 /* Bitzsol site scripts: theme switch, menu, dropdown, pricing toggle, carousels, page router */
 /* Bitzsol site scripts (shared by every page) */
+/* Splash screen: hide after the page has loaded (and at least ~1.6s so the animation finishes) */
+(function () {
+  var splash = document.getElementById('splash');
+  if (!splash) return;
+  var start = Date.now();
+  function hide() {
+    var wait = Math.max(0, 1600 - (Date.now() - start));
+    setTimeout(function () {
+      splash.classList.add('is-done');
+      setTimeout(function () { splash.remove(); }, 700);
+    }, wait);
+  }
+  if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide);
+})();
+
 (function () {
   var root = document.documentElement;
 
@@ -79,6 +94,37 @@
       if (msg) { msg.hidden = false; }
       f.reset();
     });
+  });
+
+  // "Coming soon" links: show a short message instead of leaving the page
+  var toast;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-soon]');
+    if (!a) return;
+    e.preventDefault();
+    if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast); }
+    toast.textContent = a.getAttribute('data-soon');
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  });
+
+  // Clicking a link to the page you're already on scrolls back to the top
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-soon')) return;
+    if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash)) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (hdr) hdr.classList.remove('is-open');
+    }
+  });
+
+  // Escape closes the mobile menu and dropdown
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (hdr) hdr.classList.remove('is-open');
+    document.querySelectorAll('.hdr__dd.is-open').forEach(function (d) { d.classList.remove('is-open'); });
   });
 
   // Footer year
