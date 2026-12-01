@@ -38,6 +38,26 @@
     });
   }
 
+  // Header: shadow after scrolling, and keep --hdr-h in sync for the mobile menu position
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('is-scrolled', window.scrollY > 8); };
+    var setH = function () { document.documentElement.style.setProperty('--hdr-h', hdr.getBoundingClientRect().bottom + 'px'); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', setH);
+    onScroll(); setH();
+    if (toggle) toggle.addEventListener('click', function () {
+      setH();
+      toggle.setAttribute('aria-label', hdr.classList.contains('is-open') ? 'Close menu' : 'Open menu');
+    });
+    // close the mobile menu when any link inside it is used
+    hdr.querySelectorAll('.hdr__nav a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        hdr.classList.remove('is-open');
+        if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); }
+      });
+    });
+  }
+
   // Solutions dropdown (click for touch screens, hover works on desktop via CSS)
   document.querySelectorAll('.hdr__dd > button').forEach(function (b) {
     b.addEventListener('click', function (e) {
@@ -46,9 +66,19 @@
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.hdr__dd.is-open').forEach(function (d) { d.classList.remove('is-open'); });
+  // close the dropdown on any click outside it, or when one of its links is chosen
+  function closeDropdowns() {
+    document.querySelectorAll('.hdr__dd.is-open').forEach(function (d) {
+      d.classList.remove('is-open');
+      var btn = d.querySelector('button'); if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.hdr__dd > button')) return;
+    closeDropdowns();
   });
+  document.querySelectorAll('.hdr__menu a').forEach(function (a) { a.addEventListener('click', closeDropdowns); });
+  window.addEventListener('hashchange', closeDropdowns);
 
 
   // Pricing: monthly / annual toggle
